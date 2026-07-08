@@ -4,11 +4,38 @@
 ## Modules
 The following modules must be validated in this order:
 
-- Module 00 - Encapsulation
+### Module 00 - Encapsulation
   
-  This module will introduce you to the concept of encapsulation.
+This module will introduce you to the concept of encapsulation.
 
-- Module 01 - Relationship
+`Encapsulation` is the principle of hiding the internal state of an object and controlling access to it.
+
+Instead of letting everyone modify your data directly, you expose only what is necessary through public functions.
+
+#### Benefits:
+- protects object state
+- prevents invalid values
+- easier debugging
+- implementation can change without affecting users
+
+#### Real-world example
+
+Think of an ATM.
+
+You cannot directly change your account balance.
+
+You must use
+
+```
+Deposit
+Withdraw
+Transfer
+```
+
+The bank decides whether the operation is allowed.
+
+
+### Module 01 - Relationship
 
   This module will introduce you to how variables/attributes can be linked together, using specific kind of relationship.
 
@@ -27,3 +54,545 @@ The following modules must be validated in this order:
 - Module 05 - Pratical work
 
   This module is an exercice to use what you will have learned in the previous 5 modules.
+
+
+## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
+
+---
+
+
+
+
+---
+
+# 2. Relationships (Module 01)
+
+Objects rarely live alone.
+
+One object usually knows another object.
+
+There are several kinds of relationships.
+
+---
+
+## Association
+
+Objects know each other.
+
+```
+Student ---- Teacher
+```
+
+A teacher can exist without students.
+
+A student can exist without that teacher.
+
+Example
+
+```cpp
+class Teacher;
+
+class Student
+{
+private:
+    Teacher* teacher;
+};
+```
+
+---
+
+## Aggregation
+
+One object contains another but doesn't own its lifetime.
+
+```
+Team
+ |
+ +---- Player
+```
+
+Players can exist without the team.
+
+```
+Player
+```
+
+still exists after leaving.
+
+Usually
+
+```cpp
+std::vector<Player*>
+```
+
+---
+
+## Composition
+
+The strongest relationship.
+
+The parent owns the child.
+
+```
+Car
+ |
+ +---- Engine
+```
+
+Destroying the car destroys the engine.
+
+```cpp
+class Car
+{
+private:
+    Engine engine;
+};
+```
+
+The engine cannot exist alone.
+
+---
+
+## Dependency
+
+Temporary relationship.
+
+```
+Printer
+      ^
+      |
+ Document
+```
+
+```cpp
+printer.print(document);
+```
+
+Printer uses Document only during the call.
+
+---
+
+# 3. UML (Unified Modeling Language)
+
+Before writing code, software engineers often draw diagrams.
+
+Instead of
+
+```
+10000 lines of code
+```
+
+they first create
+
+```
++----------------+
+|    Animal      |
++----------------+
+| - age : int    |
+| - name:string  |
++----------------+
+| + eat()        |
+| + sleep()      |
++----------------+
+```
+
+---
+
+Inheritance
+
+```
+        Animal
+           ^
+      +----+-----+
+      |          |
+     Dog        Cat
+```
+
+---
+
+Composition
+
+```
+Car
+ |
+ +---- Engine
+```
+
+---
+
+Association
+
+```
+Student ------ Teacher
+```
+
+---
+
+Sequence diagram
+
+Shows communication over time.
+
+```
+User
+ |
+ | login()
+ v
+Server
+ |
+ | checkPassword()
+ v
+Database
+```
+
+---
+
+Activity diagram
+
+Flowchart.
+
+```
+Start
+
+Read file
+
+Valid?
+
+Yes ------> Parse
+
+No -------> Error
+
+End
+```
+
+---
+
+State diagram
+
+```
+Door
+
+Closed
+
+Open
+
+Locked
+```
+
+Shows state transitions.
+
+---
+
+# 4. SOLID Principles
+
+These are five design principles proposed by Robert C. Martin that make software easier to maintain, test, and extend.
+
+---
+
+## S — Single Responsibility Principle
+
+A class should have **one reason to change**.
+
+Bad
+
+```cpp
+class User
+{
+    saveToDatabase();
+    printReport();
+    login();
+    sendEmail();
+};
+```
+
+One class does everything.
+
+Better
+
+```
+User
+
+UserRepository
+
+EmailService
+
+ReportPrinter
+```
+
+Each class has one job.
+
+---
+
+## O — Open/Closed Principle
+
+Classes should be
+
+* open for extension
+* closed for modification
+
+Suppose
+
+```cpp
+class Animal
+{
+public:
+    virtual void speak() = 0;
+};
+```
+
+Instead of modifying
+
+```cpp
+if (...)
+```
+
+every time you add an animal,
+
+just create
+
+```cpp
+class Dog : public Animal {};
+class Cat : public Animal {};
+class Cow : public Animal {};
+```
+
+Existing code stays unchanged.
+
+---
+
+## L — Liskov Substitution Principle
+
+A derived class should behave like its base class.
+
+Suppose
+
+```cpp
+class Bird
+{
+public:
+    virtual void fly();
+};
+```
+
+Then
+
+```cpp
+class Penguin : public Bird
+{
+};
+```
+
+is problematic because penguins cannot fly.
+
+Better
+
+```
+Animal
+
+Bird
+
+FlyingBird
+
+Penguin
+```
+
+The inheritance hierarchy should accurately model behavior.
+
+---
+
+## I — Interface Segregation Principle
+
+Don't force clients to depend on methods they don't use.
+
+Instead of
+
+```cpp
+class Machine
+{
+public:
+    print();
+    scan();
+    fax();
+};
+```
+
+Create
+
+```
+Printer
+
+Scanner
+
+Fax
+```
+
+Then a printer doesn't need empty scan methods.
+
+---
+
+## D — Dependency Inversion Principle
+
+Depend on abstractions, not concrete implementations.
+
+Instead of
+
+```cpp
+class Game
+{
+private:
+    Keyboard keyboard;
+};
+```
+
+Use
+
+```cpp
+class InputDevice
+{
+public:
+    virtual bool keyPressed() = 0;
+};
+```
+
+Then
+
+```
+Keyboard
+
+Controller
+
+TouchScreen
+```
+
+can all be substituted.
+
+---
+
+# 5. Design Patterns
+
+Design patterns are **proven solutions to recurring software design problems**. They are not code you copy, but reusable ideas.
+
+The most influential collection was published by the **Gang of Four** (Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides).
+
+Some common patterns include:
+
+### Singleton
+
+One instance exists.
+
+```
+Logger
+
+Configuration
+
+GameSettings
+```
+
+---
+
+### Factory
+
+Instead of
+
+```cpp
+new Dog
+new Cat
+new Bird
+```
+
+you ask a factory:
+
+```cpp
+Animal* animal = factory.create("Dog");
+```
+
+The factory decides what to instantiate.
+
+---
+
+### Observer
+
+Used heavily in GUI frameworks.
+
+```
+Button
+
+Observers
+
+Window
+
+Menu
+
+Logger
+```
+
+Clicking the button notifies all observers.
+
+---
+
+### Strategy
+
+Different algorithms sharing the same interface.
+
+```
+Sort
+
+QuickSort
+
+MergeSort
+
+BubbleSort
+```
+
+Choose the algorithm at runtime without changing client code.
+
+---
+
+### Command
+
+Encapsulates an action as an object.
+
+```
+Undo
+
+Redo
+
+Copy
+
+Paste
+```
+
+Each operation becomes a command that can be stored, queued, or reversed.
+
+---
+
+# How these topics fit together
+
+Think of them as layers of increasing abstraction:
+
+```
+C++ Syntax
+      │
+      ▼
+Classes & Objects
+      │
+      ▼
+Encapsulation
+      │
+      ▼
+Object Relationships
+      │
+      ▼
+UML (design before coding)
+      │
+      ▼
+SOLID (good architecture)
+      │
+      ▼
+Design Patterns (reusable solutions)
+```
+
+For your journey through the 42 C++ modules:
+
+* **Modules 00–04** focus on mastering C++ classes, encapsulation, inheritance, and polymorphism.
+* **SOLID principles** become especially relevant in Modules 03 and 04, where you'll design class hierarchies and use abstract base classes.
+* **Design patterns** are not explicitly required in the early modules, but you'll naturally encounter opportunities to apply patterns like **Strategy**, **Factory**, and **Observer** in larger projects such as **Cub3D**, **Minishell**, or future C++ applications. Understanding them will help you write code that is easier to extend and maintain.
