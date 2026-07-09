@@ -55,17 +55,15 @@ const std::vector<Bank::Account *> &Bank::getClientAccounts() const
     return _clientAccounts;
 }
 
-bool Bank::createAccount(int initialValue)
+Bank::Account &Bank::createAccount(int initialValue)
 {
-    Account *newAccount = new Account(_nextId, 0);
-    if (!newAccount)
-        throw std::overflow_error("Cannot allocate memory for new Account");
-
-    _nextId++;
+    Account *newAccount = new Account(_nextId++, 0);
     _clientAccounts.push_back(newAccount);
+
     if (initialValue > 0)
         deposit(newAccount->getId(), initialValue);
-    return true;
+
+    return *newAccount;
 }
 
 bool Bank::deleteAccount(int id)

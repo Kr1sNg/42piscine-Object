@@ -56,14 +56,12 @@ const std::vector<Account *> &Bank::getClientAccounts() const
 
 Account *Bank::createAccount(int initialValue)
 {
-    Account *newAccount = new Account(_nextId, 0);
-    if (!newAccount)
-        return NULL;
-
-    _nextId++;
+    Account *newAccount = new Account(_nextId++, 0);
     _clientAccounts.push_back(newAccount);
+
     if (initialValue > 0)
         deposit(newAccount->getId(), initialValue);
+
     return newAccount;
 }
 

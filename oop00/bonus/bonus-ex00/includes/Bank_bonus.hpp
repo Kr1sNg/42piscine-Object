@@ -6,9 +6,10 @@
 
 class Bank
 {
-  private:
-    int _liquidity;
-    int _nextId;
+  public:
+    Bank(void);
+    explicit Bank(int liquidity); // can be only constructed with Bank(999)
+    ~Bank();
 
     // We use struct here because:
     // - struct members have public access by default => Bank can get access to all members of Account
@@ -27,23 +28,12 @@ class Bank
         int getValue() const;
     };
 
-    std::vector<Account *> _clientAccounts;
-
-    // declare for the Orthodox Canonical form but not used
-    Bank(Bank const &src);
-    Bank &operator=(Bank const &rhs);
-
-  public:
-    Bank(void);
-    explicit Bank(int liquidity); // can be only constructed with Bank(999)
-    ~Bank();
-
     // getters
     int getLiquidity() const;
     const std::vector<Account *> &getClientAccounts() const;
 
     // business operations
-    bool createAccount(int initialValue = 0);
+    Account &createAccount(int initialValue = 0);
     bool deleteAccount(int id);
     bool modifyAccount(int id, int modifyingValue);
     bool deposit(int id, int amount); // charge 5% to add money to Account
@@ -56,6 +46,16 @@ class Bank
 
     friend std::ostream &operator<<(std::ostream &p_os, const Bank &p_bank);
     friend std::ostream &operator<<(std::ostream &p_os, const Account &p_account);
+
+  private:
+    int _liquidity;
+    int _nextId;
+
+    std::vector<Account *> _clientAccounts;
+
+    // declare for the Orthodox Canonical form but not used
+    Bank(Bank const &src);
+    Bank &operator=(Bank const &rhs);
 };
 
 #endif // BANK_BONUS_HPP
