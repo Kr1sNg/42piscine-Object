@@ -473,6 +473,38 @@ Design patterns are **proven solutions to recurring software design problems**. 
 
 The most influential collection was published by the **Gang of Four** (Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides).
 
+## Design Pattern Catalog
+
+There are three main groups of patterns:
+
+- Creational Patterns: (su ra doi cua cac entities)
+    - Abstract Factory
+    - Builder
+    - Factory Method
+    - Prototype
+    - Singleton
+
+- Structural Patterns: (lap ghep => bien manh roi rac thanh bo khung vung chac chiu dung moi su thay doi cua yeu cau)
+    - Adapter
+    - Bridge
+    - Composite
+    - Decorator
+    - Facade
+    - Flyweight
+    - Proxy
+
+- Behavioral Patterns: (dinh hinh cach cac bo phan giao tiep)
+    - Chain of Responsibility
+    - Command
+    - Interpreter
+    - Iterator
+    - Mediator
+    - Observer
+    - State
+    - Strategy
+    - Template Method
+    - Visitor
+
 Some common patterns include:
 
 ### Singleton

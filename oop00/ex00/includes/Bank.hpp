@@ -10,7 +10,7 @@ class Bank
 {
   private:
     int _liquidity;
-    std::vector<Account *> _clientAccounts;
+    std::vector<Account *> _clientAccounts; //Bank doesn't own Account, it stores only pointer to Account
     int _nextId;
 
     // declare for the Orthodox Canonical form but not used
