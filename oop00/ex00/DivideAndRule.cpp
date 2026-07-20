@@ -1,3 +1,5 @@
+// this file from subject, we edited it by separating Account, Bank, and main to other files
+
 #include <iostream>
 #include <vector>
 
