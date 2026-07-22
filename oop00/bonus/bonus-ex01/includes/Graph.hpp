@@ -7,8 +7,7 @@
 #include <sstream>
 #include <string>
 #include <vector>
-#include <cstdlib>  // atof
-#include <cmath>  // abs
+#include <cstdlib>  // atof, abs
 
 class Graph
 {

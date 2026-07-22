@@ -14,7 +14,7 @@ void Graph::print(void) const
     int maxY = static_cast<int>(size.getY());
     for (int y = maxY; y >= 0; --y)
     {
-        std::cout << y << " ";
+        std::cout << y << (y < 10 ? "  " : " ");
         for (int x = 0; x <= maxX; ++x)
         {
             bool found = false;
@@ -33,9 +33,9 @@ void Graph::print(void) const
         }
         std::cout << std::endl;
     }
-    std::cout << "  ";
+    std::cout << "   ";
     for (int x = 0; x <= maxX; ++x)
-        std::cout << x << " ";
+        std::cout << x << (x < 10 ? " " : "");
     std::cout << std::endl;
 }
 
@@ -95,7 +95,7 @@ void Graph::save_png(const std::string &filename) const
         }
         file << std::endl;
     }
-    std::cout << "Saved PPM image to " << filename << std::endl;
+    std::cout << "Saved PNG image to `" << filename << "`" << std::endl;
 }
 
 void Graph::add_line(const Vector2 &start, const Vector2 &end)
@@ -154,10 +154,7 @@ void Graph::load_file(const std::string &filename)
         float y;
 
         if (iss >> x >> y)
-        {
-            std::cout << "(x, y)" << x << " ," << y << std::endl;
             add_point(Vector2(x, y));
-        }
         else
             std::cerr << "Invalid line: " << line << std::endl;
     }
