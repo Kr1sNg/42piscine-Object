@@ -10,7 +10,8 @@ Bank::Bank(int liquidity) : _liquidity(liquidity), _nextId(0)
 
 Bank::~Bank()
 {
-    for (std::vector<Account *>::iterator it = _clientAccounts.begin(); it != _clientAccounts.end(); ++it)
+    for (std::vector<Account *>::iterator it = _clientAccounts.begin();
+         it != _clientAccounts.end(); ++it)
         delete *it;
 
     _clientAccounts.clear();
@@ -151,7 +152,8 @@ std::ostream &operator<<(std::ostream &p_os, const Bank &p_bank)
     p_os << "Bank informations : " << std::endl;
     p_os << "Liquidity : " << p_bank._liquidity << std::endl;
 
-    for (std::vector<Bank::Account *>::const_iterator it = p_bank._clientAccounts.begin();
+    for (std::vector<Bank::Account *>::const_iterator it =
+             p_bank._clientAccounts.begin();
          it != p_bank._clientAccounts.end(); ++it)
         if (*it != NULL)
             p_os << **it << std::endl;

@@ -18,7 +18,8 @@ int main()
         std::cout << "-- after deposit + loan --" << std::endl;
         std::cout << bank << std::endl;
 
-        std::cout << "Access via operator[] : " << bank[accountA.getId()]->getValue() << std::endl;
+        std::cout << "Access via operator[] : "
+                  << bank[accountA.getId()]->getValue() << std::endl;
 
         bank.deleteAccount(accountB.getId());
 

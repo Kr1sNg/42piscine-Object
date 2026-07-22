@@ -1,8 +1,8 @@
 #ifndef BANK_HPP
 #define BANK_HPP
 
-#include <vector>
 #include <iostream>
+#include <vector>
 
 class Account;
 
@@ -10,7 +10,8 @@ class Bank
 {
   private:
     int _liquidity;
-    std::vector<Account *> _clientAccounts; //Bank doesn't own Account, it stores only pointer to Account
+    std::vector<Account *> _clientAccounts; // Bank doesn't own Account, it
+                                            // stores only pointer to Account
     int _nextId;
 
     // declare for the Orthodox Canonical form but not used

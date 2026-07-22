@@ -11,7 +11,8 @@ Bank::Bank(int liquidity) : _liquidity(liquidity), _nextId(0)
 
 Bank::~Bank()
 {
-    for (std::vector<Account *>::iterator it = _clientAccounts.begin(); it != _clientAccounts.end(); ++it)
+    for (std::vector<Account *>::iterator it = _clientAccounts.begin();
+         it != _clientAccounts.end(); ++it)
         delete *it;
 
     _clientAccounts.clear();
@@ -30,7 +31,8 @@ Bank &Bank::operator=(Bank const &rhs)
 
 Account *Bank::findAccount(int id)
 {
-    for (std::vector<Account *>::iterator it = _clientAccounts.begin(); it != _clientAccounts.end(); ++it)
+    for (std::vector<Account *>::iterator it = _clientAccounts.begin();
+         it != _clientAccounts.end(); ++it)
         if ((*it)->getId() == id)
             return (*it);
     return NULL;
@@ -38,7 +40,8 @@ Account *Bank::findAccount(int id)
 
 const Account *Bank::findAccount(int id) const
 {
-    for (std::vector<Account *>::const_iterator it = _clientAccounts.begin(); it != _clientAccounts.end(); ++it)
+    for (std::vector<Account *>::const_iterator it = _clientAccounts.begin();
+         it != _clientAccounts.end(); ++it)
         if ((*it)->getId() == id)
             return (*it);
     return NULL;
@@ -67,7 +70,8 @@ Account *Bank::createAccount(int initialValue)
 
 bool Bank::deleteAccount(int id)
 {
-    for (std::vector<Account *>::iterator it = _clientAccounts.begin(); it != _clientAccounts.end(); ++it)
+    for (std::vector<Account *>::iterator it = _clientAccounts.begin();
+         it != _clientAccounts.end(); ++it)
         if ((*it)->getId() == id)
         {
             delete *it;
@@ -128,7 +132,8 @@ std::ostream &operator<<(std::ostream &p_os, const Bank &p_bank)
     p_os << "Bank informations : " << std::endl;
     p_os << "Liquidity : " << p_bank._liquidity << std::endl;
 
-    for (std::vector<Account *>::const_iterator clientAccount = p_bank._clientAccounts.begin();
+    for (std::vector<Account *>::const_iterator clientAccount =
+             p_bank._clientAccounts.begin();
          clientAccount != p_bank._clientAccounts.end(); ++clientAccount)
         p_os << **clientAccount << std::endl;
 

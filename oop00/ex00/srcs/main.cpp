@@ -40,8 +40,8 @@ int main(void)
     std::cout << "-- deleting account B... --" << std::endl;
     bank.deleteAccount(accB->getId());
 
-	std::cout << "-- after deleting account B --" << std::endl;
-	std::cout << bank << std::endl;
+    std::cout << "-- after deleting account B --" << std::endl;
+    std::cout << bank << std::endl;
 
     return 0;
 }

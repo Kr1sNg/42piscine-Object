@@ -12,9 +12,10 @@ class Bank
     ~Bank();
 
     // We use struct here because:
-    // - struct members have public access by default => Bank can get access to all members of Account
-    // - class members have privated access by default => we have to use `friend class Bank;` inside Account
-    // to gain access for Bank
+    // - struct members have public access by default => Bank can get access to
+    // all members of Account
+    // - class members have privated access by default => we have to use `friend
+    // class Bank;` inside Account to gain access for Bank
     struct Account
     {
         int _id;
@@ -45,7 +46,8 @@ class Bank
     Account *const &operator[](int id) const; // read-only
 
     friend std::ostream &operator<<(std::ostream &p_os, const Bank &p_bank);
-    friend std::ostream &operator<<(std::ostream &p_os, const Account &p_account);
+    friend std::ostream &operator<<(std::ostream &p_os,
+                                    const Account &p_account);
 
   private:
     int _liquidity;

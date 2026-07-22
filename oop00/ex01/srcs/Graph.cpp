@@ -18,10 +18,12 @@ void Graph::print(void) const
         for (int x = 0; x <= maxX; ++x)
         {
             bool found = false;
-            for (std::vector<Vector2>::const_iterator it = points.begin(); it != points.end(); ++it)
+            for (std::vector<Vector2>::const_iterator it = points.begin();
+                 it != points.end(); ++it)
             {
                 const Vector2 &p = *it;
-                if (static_cast<int>(p.getX()) == x && static_cast<int>(p.getY()) == y)
+                if (static_cast<int>(p.getX()) == x &&
+                    static_cast<int>(p.getY()) == y)
                 {
                     found = true;
                     break;
@@ -39,9 +41,11 @@ void Graph::print(void) const
 
 void Graph::add_point(const Vector2 &p)
 {
-    if (p.getX() < 0 || p.getX() > size.getX() || p.getY() < 0 || p.getY() > size.getY())
+    if (p.getX() < 0 || p.getX() > size.getX() || p.getY() < 0 ||
+        p.getY() > size.getY())
     {
-        std::cout << "Point (" << p.getX() << ", " << p.getY() << ") is out of bounds" << std::endl;
+        std::cerr << "Point (" << p.getX() << ", " << p.getY()
+                  << ") is out of the graph" << std::endl;
         return;
     }
     points.push_back(p);
