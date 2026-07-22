@@ -1,10 +1,7 @@
 # 42piscine-Object
 42s' piscine of Object oriented programming
 
-## Modules
-The following modules must be validated in this order:
-
-### Module 00 - Encapsulation
+## Module 00 - Encapsulation
   
 This module will introduce you to the concept of encapsulation.
 
@@ -12,13 +9,13 @@ This module will introduce you to the concept of encapsulation.
 
 Instead of letting everyone modify your data directly, you expose only what is necessary through public functions.
 
-#### Benefits:
+### Benefits:
 - protects object state
 - prevents invalid values
 - easier debugging
 - implementation can change without affecting users
 
-#### Real-world example
+### Real-world example
 
 Think of an ATM.
 
@@ -34,50 +31,21 @@ Transfer
 
 The bank decides whether the operation is allowed.
 
-
-### Module 01 - Relationship
-
-  This module will introduce you to how variables/attributes can be linked together, using specific kind of relationship.
-
-- Module 02 - UML
-
-  This module will introduce you to a way to represent graphicaly software architecture.
-
-- Module 03 - SOLID
-
-  This document will introduce you to the five SOLID principles.
-
-- Module 04 - Design Pattern
-
-  This module will introduce you to the Gang of Four design patterns.
-
-- Module 05 - Pratical work
-
-  This module is an exercice to use what you will have learned in the previous 5 modules.
-
-
-## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
-
 ---
 
+## Module 01 - Relationship
 
+This module will introduce you to how variables/attributes can be linked together, using specific kind of relationship.
 
+In Object Oriented Programming, objects can have relationships with one another, allowing them to interact and share data. The way objects are related to one another can be categorized into different types based on the degree of their dependence and ownership.
 
----
+There are several kinds of relationships:
 
-# 2. Relationships (Module 01)
+### Association (The General Connection)
 
-Objects rarely live alone.
+What it is: A broad, "loose" relationship where two separate classes are connected or use each other, but neither owns the other. They exist independently.
 
-One object usually knows another object.
-
-There are several kinds of relationships.
-
----
-
-## Association
-
-Objects know each other.
+Dependency: Weak. Both objects have their own independent lifecycle.
 
 ```
 Student ---- Teacher
@@ -99,11 +67,12 @@ private:
 };
 ```
 
----
+### Aggregation (The "Has-A" Relationship)
 
-## Aggregation
+A specialized form of association that represents a whole-part relationship. However, it is a weak whole-part relationship. The "part" can exist independently of the "whole".
 
-One object contains another but doesn't own its lifetime.
+Dependency: Moderate. One object contains another but doesn't own its lifetime. If the whole is destroyed, the part survives.
+
 
 ```
 Team
@@ -125,13 +94,11 @@ Usually
 std::vector<Player*>
 ```
 
----
+### Composition (The "Strict Whole-Part" Relationship)
 
-## Composition
+The strongest relationship. It represents a whole-part relationship where the parts cannot exist independently of the whole.
 
-The strongest relationship.
-
-The parent owns the child.
+Dependency: Strong/Critical. If the whole is destroyed, all its parts are destroyed along with it.
 
 ```
 Car
@@ -144,16 +111,22 @@ Destroying the car destroys the engine.
 ```cpp
 class Car
 {
-private:
-    Engine engine;
+    private:
+        Engine engine;
 };
 ```
 
 The engine cannot exist alone.
 
----
+### Inheritance / Inherence (The "Is-A" Relationship)
 
-## Dependency
+What it is: A mechanism where a new class (child/subclass) is created by reusing and extending the properties and methods of an existing class (parent/superclass). It models an "is-a" hierarchy.
+
+Dependency: Structural. The child class inherits code, reducing redundancy.
+
+Example: An `Animal` class is the parent, and a `Dog` class is the child. A `Dog` is an `Animal`, meaning it automatically inherits traits like `eat()` or `sleep()` while adding its own unique traits like `bark()`.
+
+### Dependency
 
 Temporary relationship.
 
@@ -165,12 +138,38 @@ Printer
 ```
 
 ```cpp
+Printer printer;
+Document document;
+
 printer.print(document);
 ```
 
 Printer uses Document only during the call.
 
 ---
+
+
+- Module 02 - UML
+
+  This module will introduce you to a way to represent graphicaly software architecture.
+
+- Module 03 - SOLID
+
+  This document will introduce you to the five SOLID principles.
+
+- Module 04 - Design Pattern
+
+  This module will introduce you to the Gang of Four design patterns.
+
+- Module 05 - Pratical work
+
+  This module is an exercice to use what you will have learned in the previous 5 modules.
+
+
+## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
+
+
+
 
 # 3. UML (Unified Modeling Language)
 
