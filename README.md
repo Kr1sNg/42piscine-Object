@@ -47,43 +47,46 @@ What it is: A broad, "loose" relationship where two separate classes are connect
 
 Dependency: Weak. Both objects have their own independent lifecycle.
 
+Example: CPU and Printer. They have a relationship where they collaborate to print documents, but neither object is dependent on the other and both can function independently.
+
 ```
-Student ---- Teacher
+CPU ---- Printer
 ```
 
-A teacher can exist without students.
+A CPU can exist without printer, or connects to other printers.
 
-A student can exist without that teacher.
+A Printer can exist without that CPU, or connects to other CPU.
 
 Example
 
 ```cpp
-class Teacher;
+class Printer;
 
-class Student
+class CPU
 {
 private:
-    Teacher* teacher;
+    Printer* printer;
 };
 ```
 
 ### Aggregation (The "Has-A" Relationship)
 
-A specialized form of association that represents a whole-part relationship. However, it is a weak whole-part relationship. The "part" can exist independently of the "whole".
+A specialized form of `association` that represents a whole-part relationship. However, it is a weak whole-part relationship. The "part" can exist independently of the "whole".
 
 Dependency: Moderate. One object contains another but doesn't own its lifetime. If the whole is destroyed, the part survives.
 
+Example: CPU and Screen. They have a loose relationship where the screen is a separate object associated with the computer to enhance capabilities, but can exist independently.
 
 ```
-Team
+CPU
  |
- +---- Player
+ +---- Screen
 ```
 
-Players can exist without the team.
+Screen can exist without the CPU.
 
 ```
-Player
+Screen
 ```
 
 still exists after leaving.
@@ -91,7 +94,7 @@ still exists after leaving.
 Usually
 
 ```cpp
-std::vector<Player*>
+std::vector<Screen*>
 ```
 
 ### Composition (The "Strict Whole-Part" Relationship)
@@ -100,23 +103,25 @@ The strongest relationship. It represents a whole-part relationship where the pa
 
 Dependency: Strong/Critical. If the whole is destroyed, all its parts are destroyed along with it.
 
+Example: CPU and GPU. A strong relationship where the GPU is part of the computer and cannot exist without it.
+
 ```
-Car
+CPU
  |
- +---- Engine
+ +---- GPU
 ```
 
-Destroying the car destroys the engine.
+Destroying the CPU (computer) destroys the GPU.
 
 ```cpp
-class Car
+class CPU
 {
     private:
-        Engine engine;
+        GPU gpu;
 };
 ```
 
-The engine cannot exist alone.
+The GPU cannot exist alone.
 
 ### Inheritance / Inherence (The "Is-A" Relationship)
 
@@ -125,6 +130,16 @@ What it is: A mechanism where a new class (child/subclass) is created by reusing
 Dependency: Structural. The child class inherits code, reducing redundancy.
 
 Example: An `Animal` class is the parent, and a `Dog` class is the child. A `Dog` is an `Animal`, meaning it automatically inherits traits like `eat()` or `sleep()` while adding its own unique traits like `bark()`.
+
+The CPU is the parent class and the processor object is the child class. The processor object inherits the properties and behaviors of the CPU class, such as the clock speed and number of cores. However, the processor object also specializes the properties and behaviors of the CPU by adding specific information such as the make and model of the processor.
+
+```
+CPU
+ |
+<inherit>
+ |
+Processor
+```
 
 ### Dependency
 
