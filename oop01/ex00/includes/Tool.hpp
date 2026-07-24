@@ -1,6 +1,9 @@
-// abstract class
+#ifndef TOOL_HPP
+#define TOOL_HPP
+
 #include "Worker.hpp"
 
+// abstract class
 class Tool
 {
   protected: // Shovel and Hammer can use freely
@@ -9,7 +12,6 @@ class Tool
 
   public:
     Tool(void);
-    Tool(/* args */);
     virtual ~Tool();
     Tool(Tool const &src);
     Tool &operator=(Tool const &rhs);
@@ -20,3 +22,5 @@ class Tool
     Worker *getUser(void) const;
     void setUser(Worker *newUser);
 };
+
+#endif // TOOL_HPP
