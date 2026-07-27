@@ -1,7 +1,9 @@
 #ifndef TOOL_HPP
 #define TOOL_HPP
 
-#include "Worker.hpp"
+#include <iostream>
+
+class Worker;
 
 // abstract class
 class Tool

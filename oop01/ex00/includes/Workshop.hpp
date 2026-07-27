@@ -1,8 +1,11 @@
 #ifndef WORKSHOP_HPP
 #define WORKSHOP_HPP
 
-#include "Worker.hpp"
+#include <algorithm>
+#include <iostream>
 #include <vector>
+
+class Worker;
 
 class Workshop
 {
@@ -15,8 +18,8 @@ class Workshop
     Workshop(Workshop const &src);
     Workshop &operator=(Workshop const &rhs);
 
-    void sign_up(Worker *worker);
-    void leave(Worker *worker);
+    void sign_up(Worker *w);
+    void leave(Worker *w);
 
     void executeWorkDay(void);
 };

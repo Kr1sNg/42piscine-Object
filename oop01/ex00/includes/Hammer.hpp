@@ -2,6 +2,7 @@
 #define HAMMER_HPP
 
 #include "Tool.hpp"
+#include <iostream>
 
 class Hammer : public Tool
 {

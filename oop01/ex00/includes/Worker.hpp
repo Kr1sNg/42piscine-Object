@@ -1,10 +1,11 @@
 #ifndef WORKER_HPP
 #define WORKER_HPP
 
-#include "Shovel.hpp"
 #include "Tool.hpp"
 #include "Workshop.hpp"
+#include <algorithm>
 #include <vector>
+#include <iostream>
 
 //  The worker must have the Position and Statistic as "composition".
 //  Composition is a "strict" whole-part relationship where the parts cannot
@@ -40,11 +41,12 @@ class Worker
     Worker(Worker const &src);
     Worker &operator=(Worker const &rhs);
 
-    void addTool(Tool *tool);
-    void removeTool(Tool *tool);
+    void addTool(Tool *t);
+    void removeTool(Tool *t);
 
-    void work(
-        Workshop &workshop); // `&` emphasize that that workshop is existed
+    // `&` emphasizes that this ws is existed
+    void work(Workshop &ws);
+
     void addWorkshop(Workshop *workshop);
     void removeWorkshop(Workshop *workshop);
 };

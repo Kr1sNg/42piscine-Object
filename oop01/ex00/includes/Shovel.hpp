@@ -2,6 +2,7 @@
 #define SHOVEL_HPP
 
 #include "Tool.hpp"
+#include <iostream>
 
 class Shovel : public Tool
 {
