@@ -163,10 +163,25 @@ Printer uses Document only during the call.
 
 ---
 
+## Module 02 - UML (Unified Modeling Language)
 
-- Module 02 - UML
+This module will introduce you to a way to represent graphicaly software architecture.
 
-  This module will introduce you to a way to represent graphicaly software architecture.
+UML is a graphical modeling language that allows for the visual representation of different aspects of a software system. UML diagrams are graphical representations of these aspects, and there are several types of UML diagrams that can be used depending on the modeling needs.
+
+There are multiples types of diagram, such as:
+- Class diagram
+- Sequence diagram
+- Activity diagram
+- State transition diagram
+- Use case diagram
+- Deployment diagram
+
+Each type of UML diagram has its own characteristics and is used to represent dif-
+ferent aspects of a system. By using a combination of these diagrams, it is possible to
+create a complete and detailed representation of a software system.
+
+
 
 - Module 03 - SOLID
 
