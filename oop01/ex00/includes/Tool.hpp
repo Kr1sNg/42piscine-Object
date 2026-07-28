@@ -2,6 +2,7 @@
 #define TOOL_HPP
 
 #include <iostream>
+#include <string>
 
 class Worker;
 
@@ -9,11 +10,14 @@ class Worker;
 class Tool
 {
   protected: // Shovel and Hammer can use freely
+    std::string name;
     int numberOfUses;
     Worker *user;
 
-  public:
     Tool(void);
+
+  public:
+    Tool(const std::string &name);
     virtual ~Tool();
     Tool(Tool const &src);
     Tool &operator=(Tool const &rhs);

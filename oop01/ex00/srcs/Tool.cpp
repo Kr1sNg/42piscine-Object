@@ -1,25 +1,33 @@
 #include "../includes/Tool.hpp"
 
-Tool::Tool(void) : numberOfUses(0), user(NULL)
+Tool::Tool(void) : name("Default"), numberOfUses(0), user(NULL)
 {
-    std::cout << "[Tool] Constructor called." << std::endl;
+    std::cout << name << ": [Tool] Default Constructor called." << std::endl;
+}
+
+Tool::Tool(const std::string &name) : name(name), numberOfUses(0), user(NULL)
+{
+    std::cout << name << ": [Tool] Constructor called." << std::endl;
 }
 
 Tool::~Tool()
 {
-    std::cout << "[Tool] Destructor called." << std::endl;
+    std::cout << name << ": [Tool] Destructor called." << std::endl;
 }
 
-Tool::Tool(Tool const &src) : numberOfUses(src.numberOfUses), user(src.user)
+Tool::Tool(Tool const &src)
+    : name(src.name), numberOfUses(src.numberOfUses), user(src.user)
 {
-    std::cout << "[Tool] Copy constructor called." << std::endl;
+    std::cout << name << ": [Tool] Copy constructor called." << std::endl;
 }
 
 Tool &Tool::operator=(Tool const &rhs)
 {
-    std::cout << "[Tool] Assignment operator '=' called." << std::endl;
+    std::cout << name << ": [Tool] Assignment operator '=' called."
+              << std::endl;
     if (this != &rhs)
     {
+        name = rhs.name;
         numberOfUses = rhs.numberOfUses;
         user = rhs.user;
     }

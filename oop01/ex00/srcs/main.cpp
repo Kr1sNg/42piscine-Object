@@ -7,13 +7,13 @@
 int main(void)
 {
     std::cout << "\n=== CREATING OBJECTS ===" << std::endl;
-    Shovel myShovel;
-    Hammer myHammer;
+    Shovel myShovel("myShovel");
+    Hammer myHammer("myHammer");
 
-    Worker *Alice = new Worker();
-    Worker *Bob = new Worker();
+    Worker *Alice = new Worker("Alice");
+    Worker *Bob = new Worker("Bob");
 
-    Workshop Smic2026;
+    Workshop Workshop("Workshop");
 
     std::cout << "\n=== TESTING AGGREGATION (Tools) ===" << std::endl;
     // give tools to Alice
@@ -24,20 +24,37 @@ int main(void)
     Bob->addTool(&myHammer);
 
     std::cout << "\n=== TESTING ASSOCIATION (Workshop) ===" << std::endl;
-    Smic2026.sign_up(Alice);
-    Smic2026.sign_up(Bob);
+    Workshop.sign_up(Alice);
+    Workshop.sign_up(Bob);
 
-    Smic2026.executeWorkDay();
+    Workshop.executeWorkDay();
 
-    std::cout << "\n- Bob leaves the workshop, Alice still works -" << std::endl;
-    Smic2026.leave(Bob);
-    Smic2026.executeWorkDay();
+    {
+        std::cout << std::endl
+                  << "--- Scoped worker auto-leaves workshops on destruction ---"
+                  << std::endl;
+        Shovel anyShovel("anyShovel");
+        Worker Chris("Chris");
+        Chris.addTool(&anyShovel);
+        Workshop.sign_up(&Chris);
+        Workshop.executeWorkDay();
+    }
+
+    std::cout << "\n- Bob leaves the workshop, Alice still works -"
+              << std::endl;
+    Workshop.leave(Bob);
+    Workshop.executeWorkDay();
 
     std::cout << "\n=== Bob dies, the hammer still can be used ==="
               << std::endl;
     delete Bob;
-
     myHammer.use();
+    myHammer.use();
+    myHammer.use();
+
+    std::cout << "\n=== Alice takes hammer and works ===" << std::endl;
+    Alice->addTool(&myHammer);
+    Workshop.executeWorkDay();
 
     std::cout << "\n=== Alice dies, all tools still can be used, Workshop "
                  "still works ==="
@@ -45,5 +62,5 @@ int main(void)
     delete Alice;
     myHammer.use();
     myShovel.use();
-    Smic2026.executeWorkDay();
+    Workshop.executeWorkDay();
 }

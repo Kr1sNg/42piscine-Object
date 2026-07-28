@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <vector>
 #include <iostream>
+#include <string>
 
 //  The worker must have the Position and Statistic as "composition".
 //  Composition is a "strict" whole-part relationship where the parts cannot
@@ -30,16 +31,21 @@ struct Statistic
 class Worker
 {
   private:
+    std::string name;
     Position coordonnee;               // Composition
     Statistic stat;                    // Composition
     std::vector<Tool *> tools;         // Aggregation
     std::vector<Workshop *> workshops; // Association
 
-  public:
     Worker(void);
+
+  public:
+    Worker(const std::string &name);
     ~Worker();
     Worker(Worker const &src);
     Worker &operator=(Worker const &rhs);
+
+    void printStatus(void);
 
     void addTool(Tool *t);
     void removeTool(Tool *t);

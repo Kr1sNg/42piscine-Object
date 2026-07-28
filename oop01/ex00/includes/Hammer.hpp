@@ -3,11 +3,15 @@
 
 #include "Tool.hpp"
 #include <iostream>
+#include <string>
 
 class Hammer : public Tool
 {
-  public:
+  private:
     Hammer(void);
+
+  public:
+    Hammer(const std::string &name);
     ~Hammer();
     Hammer(Hammer const &src);
     Hammer &operator=(Hammer const &rhs);

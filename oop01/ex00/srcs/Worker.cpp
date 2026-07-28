@@ -2,34 +2,42 @@
 
 Worker::Worker(void)
 {
+}
+
+Worker::Worker(const std::string &name) : name(name)
+{
     coordonnee.x = 0;
     coordonnee.y = 0;
     coordonnee.z = 0;
     stat.level = 0;
     stat.exp = 0;
-    std::cout << "[Worker] Constructor called." << std::endl;
+    std::cout << name << ": [Worker] Constructor called." << std::endl;
 }
 
 Worker::~Worker()
 {
     // We donot delete tools and workshops as they are independent with workers
     while (!workshops.empty())
-        workshops[0]->leave(this);
-    std::cout << "[Worker] Destructor called." << std::endl;
+        workshops.back()->leave(this);
+    while (!tools.empty())
+        removeTool(tools.back());
+    std::cout << name << ": [Worker] Destructor called." << std::endl;
 }
 
 Worker::Worker(Worker const &src)
-    : coordonnee(src.coordonnee), stat(src.stat), tools(src.tools),
-      workshops(src.workshops)
+    : name(src.name), coordonnee(src.coordonnee), stat(src.stat),
+      tools(src.tools), workshops(src.workshops)
 {
-    std::cout << "[Worker] Copy constructor called." << std::endl;
+    std::cout << name << ": [Worker] Copy constructor called." << std::endl;
 }
 
 Worker &Worker::operator=(Worker const &rhs)
 {
-    std::cout << "[Worker] Assignment operator '=' called." << std::endl;
+    std::cout << name << ": [Worker] Assignment operator '=' called."
+              << std::endl;
     if (this != &rhs)
     {
+        name = rhs.name;
         coordonnee = rhs.coordonnee;
         stat = rhs.stat;
         tools = rhs.tools;
@@ -45,13 +53,13 @@ void Worker::addTool(Tool *t)
 
     if (t->getUser() != NULL)
     {
-        std::cout << "[Worker] Stealing tool from previous worker!"
+        std::cout << name << ": [Worker] Stealing tool from previous worker!"
                   << std::endl;
         t->getUser()->removeTool(t);
     }
     t->setUser(this);
     this->tools.push_back(t);
-    std::cout << "[Worker] New tool added successfully." << std::endl;
+    std::cout << name << ": [Worker] New tool added successfully." << std::endl;
 }
 
 void Worker::removeTool(Tool *t)
@@ -61,7 +69,7 @@ void Worker::removeTool(Tool *t)
     {
         (*it)->setUser(NULL);
         tools.erase(it);
-        std::cout << "[Worker] A tool removed." << std::endl;
+        std::cout << name << ": [Worker] A tool removed." << std::endl;
     }
 }
 
@@ -71,14 +79,29 @@ void Worker::work(Workshop &ws)
         std::find(workshops.begin(), workshops.end(), &ws);
     if (it != workshops.end())
     {
-        std::cout << "[Worker] Working at a workshop... Tired already!"
+        std::cout << name
+                  << ": [Worker] Working at a workshop... Tired already!"
                   << std::endl;
         // Working by using all taken tools
+        if (tools.empty())
+        {
+            std::cout << name
+                      << ": [Worker] Cannot work because this worker did not "
+                         "take any tool"
+                      << std::endl;
+            return;
+        }
         for (size_t i = 0; i < tools.size(); i++)
+        {
             tools[i]->use();
+            stat.exp += 100;
+            stat.level++;
+            printStatus();
+        }
     }
     else
-        std::cout << "[Worker] Cannot work because this worker did not "
+        std::cout << name
+                  << ": [Worker] Cannot work because this worker did not "
                      "register to this workshop"
                   << std::endl;
 }
@@ -90,7 +113,7 @@ void Worker::addWorkshop(Workshop *ws)
     if (std::find(workshops.begin(), workshops.end(), ws) == workshops.end())
     {
         workshops.push_back(ws);
-        std::cout << "[Worker] New workshop is added." << std::endl;
+        std::cout << name << ": [Worker] New workshop is added." << std::endl;
     }
 }
 
@@ -103,6 +126,12 @@ void Worker::removeWorkshop(Workshop *ws)
     if (it != workshops.end())
     {
         workshops.erase(it);
-        std::cout << "[Worker] A workshop is removed." << std::endl;
+        std::cout << name << ": [Worker] A workshop is removed." << std::endl;
     }
+}
+
+void Worker::printStatus(void)
+{
+    std::cout << name << ": [Worker] Status: exp [" << stat.exp
+              << "] and level: [" << stat.level << "]." << std::endl;
 }

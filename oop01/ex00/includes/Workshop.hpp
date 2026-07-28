@@ -10,10 +10,13 @@ class Worker;
 class Workshop
 {
   private:
+    std::string name;
     std::vector<Worker *> workers;
 
-  public:
     Workshop(void);
+
+  public:
+    Workshop(const std::string &name);
     ~Workshop();
     Workshop(Workshop const &src);
     Workshop &operator=(Workshop const &rhs);

@@ -3,24 +3,30 @@
 
 Workshop::Workshop(void)
 {
-    std::cout << "[Workshop] Constructor called." << std::endl;
+}
+
+Workshop::Workshop(const std::string &name) : name(name)
+{
+    std::cout << name << ": [Workshop] Constructor called." << std::endl;
 }
 
 Workshop::~Workshop()
 {
-    std::cout << "[Workshop] Destructor called." << std::endl;
+    std::cout << name << ": [Workshop] Destructor called." << std::endl;
 }
 
-Workshop::Workshop(Workshop const &src) : workers(src.workers)
+Workshop::Workshop(Workshop const &src) : name(src.name), workers(src.workers)
 {
-    std::cout << "[Workshop] Copy constructor called." << std::endl;
+    std::cout << name << ": [Workshop] Copy constructor called." << std::endl;
 }
 
 Workshop &Workshop::operator=(Workshop const &rhs)
 {
-    std::cout << "[Workshop] Assignment operator '=' called." << std::endl;
+    std::cout << name << ": [Workshop] Assignment operator '=' called."
+              << std::endl;
     if (this != &rhs)
     {
+        name = rhs.name;
         workers = rhs.workers;
     }
     return (*this);
@@ -34,7 +40,8 @@ void Workshop::sign_up(Worker *w)
     {
         workers.push_back(w);
         w->addWorkshop(this);
-        std::cout << "[Workshop] New worker signed up to this workshop."
+        std::cout << name
+                  << ": [Workshop] New worker signed up to this workshop."
                   << std::endl;
     }
 }
@@ -49,15 +56,15 @@ void Workshop::leave(Worker *w)
     {
         workers.erase(it);
         w->removeWorkshop(this);
-        std::cout << "[Workshop] A worker left." << std::endl;
+        std::cout << name << ": [Workshop] A worker left." << std::endl;
     }
 }
 
 void Workshop::executeWorkDay(void)
 {
-    std::cout << "[Workshop] Executing Work Day..." << std::endl;
+    std::cout << name << ": [Workshop] Executing Work Day..." << std::endl;
     for (size_t i = 0; i < workers.size(); i++)
         if (workers[i])
             workers[i]->work(*this);
-    std::cout << "[Workshop] Work Day finished!" << std::endl;
+    std::cout << name << ": [Workshop] Work Day finished!" << std::endl;
 }

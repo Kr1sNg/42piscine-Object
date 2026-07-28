@@ -3,11 +3,15 @@
 
 #include "Tool.hpp"
 #include <iostream>
+#include <string>
 
 class Shovel : public Tool
 {
-  public:
+  private:
     Shovel(void);
+
+  public:
+    Shovel(const std::string &name);
     ~Shovel();
     Shovel(Shovel const &src);
     Shovel &operator=(Shovel const &rhs);
