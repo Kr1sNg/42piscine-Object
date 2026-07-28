@@ -1,4 +1,5 @@
 #include "../includes/Worker.hpp"
+#include "../includes/IWorkshop.hpp"
 
 Worker::Worker(void)
 {
@@ -70,15 +71,29 @@ void Worker::removeTool(Tool *t)
         (*it)->setUser(NULL);
         tools.erase(it);
         std::cout << name << ": [Worker] A tool removed." << std::endl;
+
+        // Bonus 3: Auto-release from workshop when loosing required tool
+        std::vector<IWorkshop *> wsToLeave;
+        for (size_t i = 0; i < workshops.size(); i++)
+        {
+            if (!workshops[i]->hasRequiredTool(this))
+            {
+                std::cout << name
+                          << ": [Worker] Lost required tool! Must leave from "
+                             "workshop!"
+                          << std::endl;
+                wsToLeave.push_back(workshops[i]);
+            }
+        }
+
+        for (size_t i = 0; i < wsToLeave.size(); i++)
+            wsToLeave[i]->leave(this);
     }
-    // Bonus 3: Auto-release from workshop when loosing required tool
-    std::vector<IWorkshop *> wsToLeave;
-    for 
 }
 
-void Worker::work(Workshop &ws)
+void Worker::work(IWorkshop &ws)
 {
-    std::vector<Workshop *>::const_iterator it =
+    std::vector<IWorkshop *>::const_iterator it =
         std::find(workshops.begin(), workshops.end(), &ws);
     if (it != workshops.end())
     {
@@ -109,7 +124,7 @@ void Worker::work(Workshop &ws)
                   << std::endl;
 }
 
-void Worker::addWorkshop(Workshop *ws)
+void Worker::addWorkshop(IWorkshop *ws)
 {
     if (!ws)
         return;
@@ -120,11 +135,11 @@ void Worker::addWorkshop(Workshop *ws)
     }
 }
 
-void Worker::removeWorkshop(Workshop *ws)
+void Worker::removeWorkshop(IWorkshop *ws)
 {
     if (!ws)
         return;
-    std::vector<Workshop *>::iterator it =
+    std::vector<IWorkshop *>::iterator it =
         std::find(workshops.begin(), workshops.end(), ws);
     if (it != workshops.end())
     {

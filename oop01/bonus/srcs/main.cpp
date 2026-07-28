@@ -7,60 +7,37 @@
 int main(void)
 {
     std::cout << "\n=== CREATING OBJECTS ===" << std::endl;
-    Shovel myShovel("myShovel");
-    Hammer myHammer("myHammer");
+    Shovel myShovel("Golden Shovel");
+    Hammer myHammer("Thor's Hammer");
 
-    Worker *Alice = new Worker("Alice");
-    Worker *Bob = new Worker("Bob");
+    Worker Alice("Alice");
+    Worker Bob("Bob");
 
-    Workshop Workshop("Workshop");
+    Workshop<Shovel> digSite("Dig Site");
 
-    std::cout << "\n=== TESTING AGGREGATION (Tools) ===" << std::endl;
-    // give tools to Alice
-    Alice->addTool(&myShovel);
-    Alice->addTool(&myHammer);
-
-    // Bob takes hammer from Alice
-    Bob->addTool(&myHammer);
-
-    std::cout << "\n=== TESTING ASSOCIATION (Workshop) ===" << std::endl;
-    Workshop.sign_up(Alice);
-    Workshop.sign_up(Bob);
-
-    Workshop.executeWorkDay();
-
-    {
-        std::cout << std::endl
-                  << "--- Scoped worker auto-leaves workshops on destruction ---"
-                  << std::endl;
-        Shovel anyShovel("anyShovel");
-        Worker Chris("Chris");
-        Chris.addTool(&anyShovel);
-        Workshop.sign_up(&Chris);
-        Workshop.executeWorkDay();
-    }
-
-    std::cout << "\n- Bob leaves the workshop, Alice still works -"
+    std::cout << "\n=== BONUS: STRICT WORKSHOP REQUIREMENTS ===" << std::endl;
+    std::cout << "Alice tries to join the Dig Site (has no tools):"
               << std::endl;
-    Workshop.leave(Bob);
-    Workshop.executeWorkDay();
+    digSite.sign_up(&Alice); // Should fail
+    digSite.executeWorkDay(); // should have nothing
 
-    std::cout << "\n=== Bob dies, the hammer still can be used ==="
-              << std::endl;
-    delete Bob;
-    myHammer.use();
-    myHammer.use();
-    myHammer.use();
+    std::cout << "\nAlice takes the Thor's Hammer and tries again:" << std::endl;
+    Alice.addTool(&myHammer);
+    digSite.sign_up(&Alice); // Should fail
+    digSite.executeWorkDay(); // should have nothing
+    
+    std::cout << "\nAlice equips the Golden Shovel and tries again:" << std::endl;
+    Alice.addTool(&myShovel);
+    digSite.sign_up(&Alice); // Should succeed
+    digSite.executeWorkDay(); // Alice digs
 
-    std::cout << "\n=== Alice takes hammer and works ===" << std::endl;
-    Alice->addTool(&myHammer);
-    Workshop.executeWorkDay();
+    std::cout << "\n=== BONUS: AUTO-RELEASE ON TOOL LOSS ===" << std::endl;
+    std::cout << "Bob steals Alice's Golden Shovel." << std::endl;
+    std::cout << "Because Alice loses her Shovel, she should be auto-kicked from Dig Site!" << std::endl;
+    
+    Bob.addTool(&myShovel);
+    digSite.executeWorkDay(); // should have nothing, because worker Alice is gone!
 
-    std::cout << "\n=== Alice dies, all tools still can be used, Workshop "
-                 "still works ==="
-              << std::endl;
-    delete Alice;
-    myHammer.use();
-    myShovel.use();
-    Workshop.executeWorkDay();
+    std::cout << "\n=== FINAL CLEANUP ===" << std::endl;
+    return 0;
 }

@@ -11,7 +11,7 @@ NAME 			= Practice_Bonus
 
 # Source Files
 SRCS     	= srcs/main.cpp srcs/Hammer.cpp srcs/Shovel.cpp srcs/Tool.cpp \
-						srcs/Worker.cpp srcs/Workshop.cpp
+						srcs/Worker.cpp
 
 # Object Files
 OBJS 			= $(SRCS:.cpp=.o)

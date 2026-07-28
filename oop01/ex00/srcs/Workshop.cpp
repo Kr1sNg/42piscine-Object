@@ -12,6 +12,11 @@ Workshop::Workshop(const std::string &name) : name(name)
 
 Workshop::~Workshop()
 {
+    while (!workers.empty())
+    {
+        workers.back()->removeWorkshop(this);
+        workers.pop_back();
+    }
     std::cout << name << ": [Workshop] Destructor called." << std::endl;
 }
 

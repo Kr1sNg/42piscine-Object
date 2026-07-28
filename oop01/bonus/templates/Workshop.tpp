@@ -1,26 +1,34 @@
-#include "../includes/Workshop.hpp"
-#include "../includes/Worker.hpp"
+// .tpp file is an extension of the .hpp file so it doesn't need any #ifndef
 
-Workshop::Workshop(void)
+template <typename ToolType> Workshop<ToolType>::Workshop(void)
 {
 }
 
-Workshop::Workshop(const std::string &name) : name(name)
+template <typename ToolType>
+Workshop<ToolType>::Workshop(const std::string &name) : name(name)
 {
     std::cout << name << ": [Workshop] Constructor called." << std::endl;
 }
 
-Workshop::~Workshop()
+template <typename ToolType> Workshop<ToolType>::~Workshop()
 {
+    while (!workers.empty())
+    {
+        workers.back()->removeWorkshop(this);
+        workers.pop_back();
+    }
     std::cout << name << ": [Workshop] Destructor called." << std::endl;
 }
 
-Workshop::Workshop(Workshop const &src) : name(src.name), workers(src.workers)
+template <typename ToolType>
+Workshop<ToolType>::Workshop(Workshop const &src)
+    : name(src.name), workers(src.workers)
 {
     std::cout << name << ": [Workshop] Copy constructor called." << std::endl;
 }
 
-Workshop &Workshop::operator=(Workshop const &rhs)
+template <typename ToolType>
+Workshop<ToolType> &Workshop<ToolType>::operator=(Workshop const &rhs)
 {
     std::cout << name << ": [Workshop] Assignment operator '=' called."
               << std::endl;
@@ -32,10 +40,18 @@ Workshop &Workshop::operator=(Workshop const &rhs)
     return (*this);
 }
 
-void Workshop::sign_up(Worker *w)
+template <typename ToolType> void Workshop<ToolType>::sign_up(Worker *w)
 {
     if (!w)
         return;
+    if (!hasRequiredTool(w))
+    {
+        std::cout
+            << name
+            << ": [Workshop] sign-ip FAILED: Worker is missing required tool!"
+            << std::endl;
+        return;
+    }
     if (std::find(workers.begin(), workers.end(), w) == workers.end())
     {
         workers.push_back(w);
@@ -46,7 +62,7 @@ void Workshop::sign_up(Worker *w)
     }
 }
 
-void Workshop::leave(Worker *w)
+template <typename ToolType> void Workshop<ToolType>::leave(Worker *w)
 {
     if (!w)
         return;
@@ -60,11 +76,19 @@ void Workshop::leave(Worker *w)
     }
 }
 
-void Workshop::executeWorkDay(void)
+template <typename ToolType> void Workshop<ToolType>::executeWorkDay(void)
 {
     std::cout << name << ": [Workshop] Executing Work Day..." << std::endl;
     for (size_t i = 0; i < workers.size(); i++)
         if (workers[i])
             workers[i]->work(*this);
     std::cout << name << ": [Workshop] Work Day finished!" << std::endl;
+}
+
+template <typename ToolType>
+bool Workshop<ToolType>::hasRequiredTool(Worker *w) const
+{
+    if (!w)
+        return false;
+    return (w->getTool<ToolType>() != NULL);
 }
