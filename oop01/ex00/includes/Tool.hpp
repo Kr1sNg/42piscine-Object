@@ -1,3 +1,7 @@
+// This is standard base class, abstract class, but not (yet) virtual class, and
+// definitely not interface.
+// With virtual method `use() = 0`, we cannot instantiate `Tool` directly.
+
 #ifndef TOOL_HPP
 #define TOOL_HPP
 

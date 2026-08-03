@@ -161,47 +161,88 @@ printer.print(document);
 
 Printer uses Document only during the call.
 
+
+### Virtual Class (Virtual Base Class)
+
+In C++, a virtual class usually refers to a virtual base class used to solve the "Diamond Problem" in multiple inheritance.
+A "virtual class" (virtual base class) is not defined by how the class is written, but by how **another class** inherits from it.
+
+```
+    [ Base ]
+    /      \
+[Der1]    [Der2]
+    \      /
+   [Child]
+```
+
+- The Problem: If `Der1` and `Der2` inherit from `Base`, and `Child` inherits from both, `Child` gets two separate copies of `Base` data.
+- The Solution: Marking the inheritance as `virtual` ensures only one shared instance of the base class exists.
+- Syntax Example:
+
+```cpp
+class Base { public: int data; };
+class Der1 : virtual public Base { };   // we call `Base` is virtual base class here, not in its class definition
+class Der2 : virtual public Base { };
+class Child : public Der1, public Der2 { }; // Only one copy of 'data' exist
+```
+
+### Interface (Pure Virtual Class)
+
+An interface is created using an `abstract class` that contains **only** `pure virtual functions` and **no data members**.
+
+- Purpose: It defines a strict contract that any deriving class must implement.
+- Pure Virtual Syntax: An operation is declared as pure virtual by adding `= 0` to its declaration.
+- Instantiation: You cannot create an object of an interface class directly.
+- Syntax Example:
+
+```cpp
+class IShape {
+public:
+    virtual void draw() = 0; // Pure virtual function makes this an interface
+    virtual ~IShape() {}    // Always include a virtual destructor
+};
+
+class Circle : public IShape {
+public:
+    void draw() override { /* Implementation */ }
+};
+```
+
 ---
 
 ## Module 02 - UML (Unified Modeling Language)
+
+([Reference - Tutorial](https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-class-diagram-tutorial/))
 
 This module will introduce you to a way to represent graphicaly software architecture.
 
 UML is a graphical modeling language that allows for the visual representation of different aspects of a software system. UML diagrams are graphical representations of these aspects, and there are several types of UML diagrams that can be used depending on the modeling needs.
 
-There are multiples types of diagram, such as:
-- Class diagram
-- Sequence diagram
-- Activity diagram
-- State transition diagram
-- Use case diagram
-- Deployment diagram
+There are multiples types of diagram, such as Class diagram, Sequence diagram, Activity diagram, Deployment diagram, etc.
 
-Each type of UML diagram has its own characteristics and is used to represent dif-
-ferent aspects of a system. By using a combination of these diagrams, it is possible to
-create a complete and detailed representation of a software system.
+Each type of UML diagram has its own characteristics and is used to represent different aspects of a system. By using a combination of these diagrams, it is possible to create a complete and detailed representation of a software system.
 
+Classes are represented by `rectangular boxes` that contain the `name` of the class, its `attributes`, and its `methods`.
 
+Attributes are represented below the name of the class and methods are represented below the attributes. Relationships between classes are represented by arrows.
 
-- Module 03 - SOLID
+There are several types of arrows that represent different relationships between classes, such as :
 
-  This document will introduce you to the five SOLID principles.
+- Inheritance arrow, represented by a solid line with an arrow (--->) pointing to the parent class.
+- Implementation arrow, represented by a dotted line with an arrow (- - - >) pointing to the interface. This arrow indicates that the class implements the methods defined in the interface.
+- Aggregation arrow, represented by an open diamond with an arrow pointing to the containing class.
+- Composition arrow, represented by a solid diamond with an arrow pointing to the containing class.
 
-- Module 04 - Design Pattern
+Finally, it is important to note that relationships in a class diagram are generally "downward". This means that the parent class should be on top of the diagram, and the childrens classes bellow, with arrow pointing upside.
 
-  This module will introduce you to the Gang of Four design patterns.
+This arrow convention is used to facilitate reading and understanding of the diagram.
 
-- Module 05 - Pratical work
+- Class visibility
+    - `+`: public attribute
+    - `-`: private attribute
+    - `#`: protected attribute
+    - `*`: italicized / pure virtual
 
-  This module is an exercice to use what you will have learned in the previous 5 modules.
-
-
-## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
-
-
-
-
-# 3. UML (Unified Modeling Language)
 
 Before writing code, software engineers often draw diagrams.
 
@@ -225,9 +266,7 @@ they first create
 +----------------+
 ```
 
----
-
-Inheritance
+- Inheritance
 
 ```
         Animal
@@ -237,9 +276,7 @@ Inheritance
      Dog        Cat
 ```
 
----
-
-Composition
+- Composition
 
 ```
 Car
@@ -247,17 +284,13 @@ Car
  +---- Engine
 ```
 
----
-
-Association
+- Association
 
 ```
 Student ------ Teacher
 ```
 
----
-
-Sequence diagram
+- Sequence diagram
 
 Shows communication over time.
 
@@ -273,9 +306,7 @@ Server
 Database
 ```
 
----
-
-Activity diagram
+- Activity diagram
 
 Flowchart.
 
@@ -293,9 +324,7 @@ No -------> Error
 End
 ```
 
----
-
-State diagram
+- State diagram
 
 ```
 Door
@@ -308,6 +337,29 @@ Locked
 ```
 
 Shows state transitions.
+
+
+
+
+
+
+- Module 03 - SOLID
+
+  This document will introduce you to the five SOLID principles.
+
+- Module 04 - Design Pattern
+
+  This module will introduce you to the Gang of Four design patterns.
+
+- Module 05 - Pratical work
+
+  This module is an exercice to use what you will have learned in the previous 5 modules.
+
+
+## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
+
+
+
 
 ---
 
