@@ -228,10 +228,54 @@ Attributes are represented below the name of the class and methods are represent
 
 There are several types of arrows that represent different relationships between classes, such as :
 
-- Inheritance arrow, represented by a solid line with an arrow (--->) pointing to the parent class.
+- Inheritance arrow, represented by a solid line with an arrow (─────▷) pointing to the parent class.
+
+```
+┌──────────────────────────────────────┐
+│             «abstract»               │
+│            LinkablePart              │
+├──────────────────────────────────────┤
+│ + execute(p_pression: float)* = 0    │  <-- Pure virtual / italicized
+└──────────────────────────────────────┘
+                  ▲
+                  │
+                  │  (Inheritance arrow pointing to Parent)
+                  │
+┌──────────────────────────────────────┐                  
+│               Injector               │                  
+├──────────────────────────────────────┤
+│ - _chamber: ExplosionChamber*        │
+├──────────────────────────────────────┤
+│ + execute(p_pression: float): void   │
+└──────────────────────────────────────┘
+```
+
 - Implementation arrow, represented by a dotted line with an arrow (- - - >) pointing to the interface. This arrow indicates that the class implements the methods defined in the interface.
-- Aggregation arrow, represented by an open diamond with an arrow pointing to the containing class.
-- Composition arrow, represented by a solid diamond with an arrow pointing to the containing class.
+
+- Aggregation arrow (tap hop doc lap, chi tham chieu, k so huu), represented by an open diamond with an arrow pointing to the containing class. It represents a "part of" relationship. Class Direction is a part of class DAE, objects of those classes have separate lifetimes.
+
+```
+┌───────────────────────────────┐                  ┌───────────────────────────────┐
+│              DAE              │                  │           Direction           │
+├───────────────────────────────┤                  ├───────────────────────────────┤
+│ - _direction: Direction*      │◇─────────────────│                               │
+│ - _force: float               │                  │                               │
+├───────────────────────────────┤                  │                               │
+│ + use(p_angle: float): void   │                  │                               │
+└───────────────────────────────┘                  └───────────────────────────────┘
+         [Hollow Diamond]                                      
+```
+
+- Composition arrow (so huu), represented by a solid diamond with an arrow pointing to the containing class. A special type of aggregation where parts are destroyed when the whole is destroyed. Objects of class Motor live and die with class Car, and class Motor cannot stand by itself.
+
+```
+Parent / Container                     Component / Part
+    ("The Whole")                          ("The Part")
+  ┌──────────────┐                      ┌──────────────┐
+  │     Car      │◆─────────────────────│    Motor     │
+  └──────────────┘                      └──────────────┘
+   [Solid Diamond]                            
+```
 
 Finally, it is important to note that relationships in a class diagram are generally "downward". This means that the parent class should be on top of the diagram, and the childrens classes bellow, with arrow pointing upside.
 
