@@ -10,8 +10,7 @@ RESET = \033[0m
 NAME 			= Single
 
 # Source Files
-SRCS     	= srcs/main.cpp srcs/Brakes.cpp srcs/Car.cpp srcs/Engine.cpp \
-						srcs/Steering.cpp srcs/Transmission.cpp
+SRCS     	= main.cpp
 
 # Object Files
 OBJS 			= $(SRCS:.cpp=.o)

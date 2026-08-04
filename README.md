@@ -292,7 +292,7 @@ This arrow convention is used to facilitate reading and understanding of the dia
 
 These are five design principles proposed by Robert C. Martin that make software easier to maintain, test, and extend.
 
-### [S]olid - Single responsability
+### [S]olid - Single Responsability Principle
 
 A class should have **one reason to change**.
 
@@ -325,39 +325,9 @@ ReportPrinter
 Each class has one job.
 
 
-### s[O]lid - Opened/Closed
+### s[O]lid - Open/Closed Principle
 
-- Module 04 - Design Pattern
-
-  This module will introduce you to the Gang of Four design patterns.
-
-- Module 05 - Pratical work
-
-  This module is an exercice to use what you will have learned in the previous 5 modules.
-
-
-## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
-
-
-
-
----
-
-# 4. SOLID Principles
-
-
-
----
-
-## S — Single Responsibility Principle
-
-
----
-
-## O — Open/Closed Principle
-
-Classes should be
-
+Classes should be:
 * open for extension
 * closed for modification
 
@@ -389,9 +359,8 @@ class Cow : public Animal {};
 
 Existing code stays unchanged.
 
----
 
-## L — Liskov Substitution Principle
+### so[L]id - Liskov Substitution Principle
 
 A derived class should behave like its base class.
 
@@ -400,8 +369,8 @@ Suppose
 ```cpp
 class Bird
 {
-public:
-    virtual void fly();
+    public:
+        virtual void fly();
 };
 ```
 
@@ -418,20 +387,17 @@ is problematic because penguins cannot fly.
 Better
 
 ```
-Animal
-
-Bird
-
-FlyingBird
-
-Penguin
+        Animal
+            |
+           Bird
+        /       \
+FlyingBird      Penguin
 ```
 
 The inheritance hierarchy should accurately model behavior.
 
----
 
-## I — Interface Segregation Principle
+### sol[I]d - Interface Segregation Principle
 
 Don't force clients to depend on methods they don't use.
 
@@ -440,10 +406,10 @@ Instead of
 ```cpp
 class Machine
 {
-public:
-    print();
-    scan();
-    fax();
+    public:
+        print();
+        scan();
+        fax();
 };
 ```
 
@@ -458,6 +424,32 @@ Fax
 ```
 
 Then a printer doesn't need empty scan methods.
+
+
+
+
+- Module 04 - Design Pattern
+
+  This module will introduce you to the Gang of Four design patterns.
+
+- Module 05 - Pratical work
+
+  This module is an exercice to use what you will have learned in the previous 5 modules.
+
+
+## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
+
+
+
+
+---
+
+# 4. SOLID Principles
+
+
+
+
+
 
 ---
 
