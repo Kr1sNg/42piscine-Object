@@ -1,8 +1,9 @@
 # 42piscine-Object
+
 42s' piscine of Object oriented programming
 
 ## Module 00 - Encapsulation
-  
+
 This module will introduce you to the concept of encapsulation.
 
 `Encapsulation` is the principle of hiding the internal state of an object and controlling access to it.
@@ -10,6 +11,7 @@ This module will introduce you to the concept of encapsulation.
 Instead of letting everyone modify your data directly, you expose only what is necessary through public functions.
 
 ### Benefits:
+
 - protects object state
 - prevents invalid values
 - easier debugging
@@ -161,7 +163,6 @@ printer.print(document);
 
 Printer uses Document only during the call.
 
-
 ### Virtual Class (Virtual Base Class)
 
 In C++, a virtual class usually refers to a virtual base class used to solve the "Diamond Problem" in multiple inheritance.
@@ -241,8 +242,8 @@ There are several types of arrows that represent different relationships between
                   │
                   │  (Inheritance arrow pointing to Parent)
                   │
-┌──────────────────────────────────────┐                  
-│               Injector               │                  
+┌──────────────────────────────────────┐
+│               Injector               │
 ├──────────────────────────────────────┤
 │ - _chamber: ExplosionChamber*        │
 ├──────────────────────────────────────┤
@@ -263,7 +264,7 @@ There are several types of arrows that represent different relationships between
 ├───────────────────────────────┤                  │                               │
 │ + use(p_angle: float): void   │                  │                               │
 └───────────────────────────────┘                  └───────────────────────────────┘
-         [Hollow Diamond]                                      
+         [Hollow Diamond]
 ```
 
 - Composition arrow (so huu), represented by a solid diamond with an arrow pointing to the containing class. A special type of aggregation where parts are destroyed when the whole is destroyed. Objects of class Motor live and die with class Car, and class Motor cannot stand by itself.
@@ -274,7 +275,7 @@ Parent / Container                     Component / Part
   ┌──────────────┐                      ┌──────────────┐
   │     Car      │◆─────────────────────│    Motor     │
   └──────────────┘                      └──────────────┘
-   [Solid Diamond]                            
+   [Solid Diamond]
 ```
 
 Finally, it is important to note that relationships in a class diagram are generally "downward". This means that the parent class should be on top of the diagram, and the childrens classes bellow, with arrow pointing upside.
@@ -282,11 +283,10 @@ Finally, it is important to note that relationships in a class diagram are gener
 This arrow convention is used to facilitate reading and understanding of the diagram.
 
 - Class visibility
-    - `+`: public attribute
-    - `-`: private attribute
-    - `#`: protected attribute
-    - `*`: italicized / pure virtual
-
+  - `+`: public attribute
+  - `-`: private attribute
+  - `#`: protected attribute
+  - `*`: italicized / pure virtual
 
 ## Module 03 - SOLID Principles
 
@@ -324,12 +324,12 @@ ReportPrinter
 
 Each class has one job.
 
-
 ### s[O]lid - Open/Closed Principle
 
 Classes should be:
-* open for extension
-* closed for modification
+
+- open for extension
+- closed for modification
 
 Suppose
 
@@ -358,7 +358,6 @@ class Cow : public Animal {};
 ```
 
 Existing code stays unchanged.
-
 
 ### so[L]id - Liskov Substitution Principle
 
@@ -396,7 +395,6 @@ FlyingBird      Penguin
 
 The inheritance hierarchy should accurately model behavior.
 
-
 ### sol[I]d - Interface Segregation Principle
 
 Don't force clients to depend on methods they don't use.
@@ -425,36 +423,9 @@ Fax
 
 Then a printer doesn't need empty scan methods.
 
+### soli[D] - Dependency Inversion Principle
 
-
-
-- Module 04 - Design Pattern
-
-  This module will introduce you to the Gang of Four design patterns.
-
-- Module 05 - Pratical work
-
-  This module is an exercice to use what you will have learned in the previous 5 modules.
-
-
-## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
-
-
-
-
----
-
-# 4. SOLID Principles
-
-
-
-
-
-
----
-
-## D — Dependency Inversion Principle
-
+High-level modules should not depend on low-level modules; both should depend on abstractions (interfaces).
 Depend on abstractions, not concrete implementations.
 
 Instead of
@@ -462,8 +433,8 @@ Instead of
 ```cpp
 class Game
 {
-private:
-    Keyboard keyboard;
+    private:
+        Keyboard keyboard;
 };
 ```
 
@@ -472,8 +443,8 @@ Use
 ```cpp
 class InputDevice
 {
-public:
-    virtual bool keyPressed() = 0;
+    public:
+        virtual bool keyPressed() = 0;
 };
 ```
 
@@ -489,6 +460,16 @@ TouchScreen
 
 can all be substituted.
 
+- Module 04 - Design Pattern
+
+  This module will introduce you to the Gang of Four design patterns.
+
+- Module 05 - Pratical work
+
+  This module is an exercice to use what you will have learned in the previous 5 modules.
+
+## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
+
 ---
 
 # 5. Design Patterns
@@ -502,32 +483,32 @@ The most influential collection was published by the **Gang of Four** (Erich Gam
 There are three main groups of patterns:
 
 - Creational Patterns: (su ra doi cua cac entities)
-    - Abstract Factory
-    - Builder
-    - Factory Method
-    - Prototype
-    - Singleton
+  - Abstract Factory
+  - Builder
+  - Factory Method
+  - Prototype
+  - Singleton
 
 - Structural Patterns: (lap ghep => bien manh roi rac thanh bo khung vung chac chiu dung moi su thay doi cua yeu cau)
-    - Adapter
-    - Bridge
-    - Composite
-    - Decorator
-    - Facade
-    - Flyweight
-    - Proxy
+  - Adapter
+  - Bridge
+  - Composite
+  - Decorator
+  - Facade
+  - Flyweight
+  - Proxy
 
 - Behavioral Patterns: (dinh hinh cach cac bo phan giao tiep)
-    - Chain of Responsibility
-    - Command
-    - Interpreter
-    - Iterator
-    - Mediator
-    - Observer
-    - State
-    - Strategy
-    - Template Method
-    - Visitor
+  - Chain of Responsibility
+  - Command
+  - Interpreter
+  - Iterator
+  - Mediator
+  - Observer
+  - State
+  - Strategy
+  - Template Method
+  - Visitor
 
 Some common patterns include:
 
@@ -649,6 +630,6 @@ Design Patterns (reusable solutions)
 
 For your journey through the 42 C++ modules:
 
-* **Modules 00–04** focus on mastering C++ classes, encapsulation, inheritance, and polymorphism.
-* **SOLID principles** become especially relevant in Modules 03 and 04, where you'll design class hierarchies and use abstract base classes.
-* **Design patterns** are not explicitly required in the early modules, but you'll naturally encounter opportunities to apply patterns like **Strategy**, **Factory**, and **Observer** in larger projects such as **Cub3D**, **Minishell**, or future C++ applications. Understanding them will help you write code that is easier to extend and maintain.
+- **Modules 00–04** focus on mastering C++ classes, encapsulation, inheritance, and polymorphism.
+- **SOLID principles** become especially relevant in Modules 03 and 04, where you'll design class hierarchies and use abstract base classes.
+- **Design patterns** are not explicitly required in the early modules, but you'll naturally encounter opportunities to apply patterns like **Strategy**, **Factory**, and **Observer** in larger projects such as **Cub3D**, **Minishell**, or future C++ applications. Understanding them will help you write code that is easier to extend and maintain.

@@ -6,6 +6,9 @@
 
 class ThuesdayDiscountCommand : public Command
 {
+  private:
+    ThuesdayDiscountCommand(void);
+
   public:
     ThuesdayDiscountCommand(int id, const std::string &date,
                             const std::string &client)

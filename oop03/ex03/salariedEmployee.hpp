@@ -8,6 +8,7 @@ class ContractEmployee : public Employee
   private:
     int _offHours;
 
+    ContractEmployee(void);
     ContractEmployee(ContractEmployee const &src);
     ContractEmployee &operator=(ContractEmployee const &rhs);
 
@@ -37,6 +38,7 @@ class Apprentice : public Employee
     int _loggedSchoolHours; // hours already done in school
     int _schoolTimer;       // hours needs to be done in school
 
+    Apprentice(void);
     Apprentice(Apprentice const &src);
     Apprentice &operator=(Apprentice const &rhs);
 

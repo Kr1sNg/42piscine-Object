@@ -9,9 +9,9 @@ class Employee
   protected:
     std::string _name;
     int _hourlyValue; // salary per hours
-
     int _totalHours; // standard working hours
 
+    Employee(void);
     Employee(Employee const &src);
     Employee &operator=(Employee const &rhs);
 

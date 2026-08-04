@@ -24,6 +24,8 @@ class Command
     std::string _client;
     std::map<Article, int> _articles; // articles ordered with quantities
 
+    Command(void);
+
   public:
     Command(int id, const std::string &date, const std::string &client)
         : _id(id), _date(date), _client(client) {};

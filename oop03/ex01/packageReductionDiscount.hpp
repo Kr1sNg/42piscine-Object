@@ -6,6 +6,10 @@
 
 class PackageReductionDiscountCommand : public Command
 {
+
+  private:
+    PackageReductionDiscountCommand(void);
+
   public:
     PackageReductionDiscountCommand(int id, const std::string &date,
                                     const std::string &client)

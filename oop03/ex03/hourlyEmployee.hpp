@@ -11,6 +11,7 @@ class TempWorker : public Employee
     int _mobilizedHours; // contracted hours
     int _loggedHours;    // real worked hours
 
+    TempWorker(void);
     TempWorker(TempWorker const &src);
     TempWorker &operator=(TempWorker const &rhs);
 

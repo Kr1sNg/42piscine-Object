@@ -8,11 +8,12 @@ class Circle : public Shape
   private:
     int _radius;
 
+    Circle(void);
     Circle(Circle const &src);
     Circle &operator=(Circle const &rhs);
 
   public:
-    Circle(int r) : Shape(), _radius(r) {};
+    Circle(int r) : _radius(r) {};
     ~Circle() {};
 
     float area() const

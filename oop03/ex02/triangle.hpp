@@ -11,11 +11,12 @@ class Triangle : public Shape
     int _b;
     int _c;
 
+    Triangle(void);
     Triangle(Triangle const &src);
     Triangle &operator=(Triangle const &rhs);
 
   public:
-    Triangle(int a, int b, int c) : Shape(), _a(a), _b(b), _c(c) {};
+    Triangle(int a, int b, int c) : _a(a), _b(b), _c(c) {};
     ~Triangle() {};
 
     float area() const
