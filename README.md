@@ -288,132 +288,11 @@ This arrow convention is used to facilitate reading and understanding of the dia
     - `*`: italicized / pure virtual
 
 
-Before writing code, software engineers often draw diagrams.
-
-Instead of
-
-```
-10000 lines of code
-```
-
-they first create
-
-```
-+----------------+
-|    Animal      |
-+----------------+
-| - age : int    |
-| - name:string  |
-+----------------+
-| + eat()        |
-| + sleep()      |
-+----------------+
-```
-
-- Inheritance
-
-```
-        Animal
-           ^
-      +----+-----+
-      |          |
-     Dog        Cat
-```
-
-- Composition
-
-```
-Car
- |
- +---- Engine
-```
-
-- Association
-
-```
-Student ------ Teacher
-```
-
-- Sequence diagram
-
-Shows communication over time.
-
-```
-User
- |
- | login()
- v
-Server
- |
- | checkPassword()
- v
-Database
-```
-
-- Activity diagram
-
-Flowchart.
-
-```
-Start
-
-Read file
-
-Valid?
-
-Yes ------> Parse
-
-No -------> Error
-
-End
-```
-
-- State diagram
-
-```
-Door
-
-Closed
-
-Open
-
-Locked
-```
-
-Shows state transitions.
-
-
-
-
-
-
-- Module 03 - SOLID
-
-  This document will introduce you to the five SOLID principles.
-
-- Module 04 - Design Pattern
-
-  This module will introduce you to the Gang of Four design patterns.
-
-- Module 05 - Pratical work
-
-  This module is an exercice to use what you will have learned in the previous 5 modules.
-
-
-## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
-
-
-
-
----
-
-# 4. SOLID Principles
+## Module 03 - SOLID Principles
 
 These are five design principles proposed by Robert C. Martin that make software easier to maintain, test, and extend.
 
----
-
-## S — Single Responsibility Principle
+### [S]olid - Single responsability
 
 A class should have **one reason to change**.
 
@@ -444,6 +323,34 @@ ReportPrinter
 ```
 
 Each class has one job.
+
+
+### s[O]lid - Opened/Closed
+
+- Module 04 - Design Pattern
+
+  This module will introduce you to the Gang of Four design patterns.
+
+- Module 05 - Pratical work
+
+  This module is an exercice to use what you will have learned in the previous 5 modules.
+
+
+## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
+
+
+
+
+---
+
+# 4. SOLID Principles
+
+
+
+---
+
+## S — Single Responsibility Principle
+
 
 ---
 
