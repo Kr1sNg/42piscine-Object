@@ -1,4 +1,4 @@
-#include "../includes/Hammer.hpp"
+#include "Hammer.hpp"
 
 Hammer::Hammer(void) : Tool()
 {

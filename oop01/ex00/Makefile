@@ -10,8 +10,8 @@ RESET = \033[0m
 NAME 			= Practice
 
 # Source Files
-SRCS     	= srcs/main.cpp srcs/Hammer.cpp srcs/Shovel.cpp srcs/Tool.cpp \
-						srcs/Worker.cpp srcs/Workshop.cpp
+SRCS     	= main.cpp Hammer.cpp Shovel.cpp Tool.cpp \
+						Worker.cpp Workshop.cpp
 
 # Object Files
 OBJS 			= $(SRCS:.cpp=.o)

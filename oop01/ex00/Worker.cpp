@@ -1,4 +1,4 @@
-#include "../includes/Worker.hpp"
+#include "Worker.hpp"
 
 Worker::Worker(void)
 {

@@ -1,4 +1,4 @@
-#include "../includes/Shovel.hpp"
+#include "Shovel.hpp"
 
 Shovel::Shovel(void) : Tool()
 {

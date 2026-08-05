@@ -1,8 +1,8 @@
-#include "../includes/Hammer.hpp"
-#include "../includes/Shovel.hpp"
-#include "../includes/Tool.hpp"
-#include "../includes/Worker.hpp"
-#include "../includes/Workshop.hpp"
+#include "Hammer.hpp"
+#include "Shovel.hpp"
+#include "Tool.hpp"
+#include "Worker.hpp"
+#include "Workshop.hpp"
 
 int main(void)
 {

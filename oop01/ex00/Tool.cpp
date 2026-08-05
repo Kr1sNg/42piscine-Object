@@ -1,4 +1,4 @@
-#include "../includes/Tool.hpp"
+#include "Tool.hpp"
 
 Tool::Tool(void) : name("Default"), numberOfUses(0), user(NULL)
 {

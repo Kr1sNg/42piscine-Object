@@ -1,5 +1,5 @@
-#include "../includes/Workshop.hpp"
-#include "../includes/Worker.hpp"
+#include "Workshop.hpp"
+#include "Worker.hpp"
 
 Workshop::Workshop(void)
 {
