@@ -1,5 +1,5 @@
-#include "../includes/Account.hpp"
-#include "../includes/Bank.hpp"
+#include "Account.hpp"
+#include "Bank.hpp"
 
 int main(void)
 {

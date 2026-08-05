@@ -1,4 +1,4 @@
-#include "../includes/Vector2.hpp"
+#include "Vector2.hpp"
 
 Vector2::Vector2(void) : X(0.0f), Y(0.0f)
 {

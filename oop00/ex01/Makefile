@@ -10,7 +10,7 @@ RESET = \033[0m
 NAME 			= WhatImDoing
 
 # Source Files
-SRCS     	= srcs/main.cpp srcs/Vector2.cpp srcs/Graph.cpp
+SRCS     	= main.cpp Vector2.cpp Graph.cpp
 
 # Object Files
 OBJS 			= $(SRCS:.cpp=.o)

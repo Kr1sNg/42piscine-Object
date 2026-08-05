@@ -1,4 +1,4 @@
-#include "../includes/Graph.hpp"
+#include "Graph.hpp"
 
 Graph::Graph(const Vector2 &size) : size(size)
 {

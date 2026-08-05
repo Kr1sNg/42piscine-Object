@@ -10,7 +10,7 @@ RESET = \033[0m
 NAME 			= DivideAndConquer
 
 # Source Files
-SRCS     	= srcs/main.cpp srcs/Account.cpp srcs/Bank.cpp
+SRCS     	= main.cpp Account.cpp Bank.cpp
 
 # Object Files
 OBJS 			= $(SRCS:.cpp=.o)

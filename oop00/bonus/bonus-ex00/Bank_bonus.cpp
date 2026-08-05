@@ -1,4 +1,4 @@
-#include "../includes/Bank_bonus.hpp"
+#include "Bank_bonus.hpp"
 
 Bank::Bank(void) : _liquidity(0), _nextId(0)
 {

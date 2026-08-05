@@ -1,5 +1,5 @@
-#include "../includes/Bank.hpp"
-#include "../includes/Account.hpp"
+#include "Bank.hpp"
+#include "Account.hpp"
 
 Bank::Bank(void) : _liquidity(0), _nextId(0)
 {

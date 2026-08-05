@@ -1,4 +1,4 @@
-#include "../includes/Bank_bonus.hpp"
+#include "Bank_bonus.hpp"
 
 int main()
 {

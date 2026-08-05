@@ -1,5 +1,5 @@
-#include "../includes/Vector2.hpp"
-#include "../includes/Graph.hpp"
+#include "Vector2.hpp"
+#include "Graph.hpp"
 
 int main(void)
 {

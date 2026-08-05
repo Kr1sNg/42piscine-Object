@@ -10,7 +10,7 @@ RESET = \033[0m
 NAME 			= DivideAndGovern
 
 # Source Files
-SRCS     	= srcs/main.cpp srcs/Bank_bonus.cpp
+SRCS     	= main.cpp Bank_bonus.cpp
 
 # Object Files
 OBJS 			= $(SRCS:.cpp=.o)
