@@ -460,55 +460,45 @@ TouchScreen
 
 can all be substituted.
 
-- Module 04 - Design Pattern
 
-  This module will introduce you to the Gang of Four design patterns.
-
-- Module 05 - Pratical work
-
-  This module is an exercice to use what you will have learned in the previous 5 modules.
-
-## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
-
----
-
-# 5. Design Patterns
+## Module 04 - Design Patterns
 
 Design patterns are **proven solutions to recurring software design problems**. They are not code you copy, but reusable ideas.
 
 The most influential collection was published by the **Gang of Four** (Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides).
 
-## Design Pattern Catalog
+
+### Design Pattern Catalog
 
 There are three main groups of patterns:
 
 - Creational Patterns: (su ra doi cua cac entities)
   - Abstract Factory
-  - Builder
-  - Factory Method
+  - Builder: Separate the construction of a complex object from its representation so that the same construction process can create different types of representations.
+  - Factory Method*
   - Prototype
-  - Singleton
+  - Singleton*
 
 - Structural Patterns: (lap ghep => bien manh roi rac thanh bo khung vung chac chiu dung moi su thay doi cua yeu cau)
-  - Adapter
-  - Bridge
+  - Adapter: Adapt an existing interface to a new expected interface.
+  - Bridge: Decouple an abstraction from its implementation so that they can vary independently.
   - Composite
   - Decorator
-  - Facade
-  - Flyweight
+  - Facade*
+  - Flyweight: Share objects to conserve memory.
   - Proxy
 
 - Behavioral Patterns: (dinh hinh cach cac bo phan giao tiep)
   - Chain of Responsibility
-  - Command
+  - Command*: Encapsulate an action as an object, allowing the handling of this action to be parameterized.
   - Interpreter
   - Iterator
-  - Mediator
-  - Observer
+  - Mediator*
+  - Observer*
   - State
   - Strategy
-  - Template Method
-  - Visitor
+  - Template Method: Define a common method structure, but allow subclasses to override some steps.
+  - Visitor: Allow adding new features to an existing object without modifying its structure.
 
 Some common patterns include:
 
@@ -599,6 +589,22 @@ Paste
 ```
 
 Each operation becomes a command that can be stored, queued, or reversed.
+
+
+
+- Module 04 - Design Pattern
+
+  This module will introduce you to the Gang of Four design patterns.
+
+- Module 05 - Pratical work
+
+  This module is an exercice to use what you will have learned in the previous 5 modules.
+
+## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
+
+---
+
+
 
 ---
 
