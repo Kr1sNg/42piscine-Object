@@ -11,6 +11,12 @@ class Person
     std::string _name;
     Room *_currentRoom;
 
+    Person(void) {};
+
+  private:
+    Person(Person const &src);
+    Person &operator=(Person const &rhs);
+
   public:
     Person(const std::string &p_name) : _name(p_name), _currentRoom(NULL) {};
     virtual ~Person() {};

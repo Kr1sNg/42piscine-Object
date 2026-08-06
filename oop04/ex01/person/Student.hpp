@@ -13,6 +13,10 @@ class Student : public Person
   private:
     std::vector<Course *> _subscribedCourse;
 
+    Student(void) {};
+    Student(Student const &src);
+    Student &operator=(Student const &rhs);
+
   public:
     Student(const std::string &p_name) : Person(p_name) {};
     ~Student() {};

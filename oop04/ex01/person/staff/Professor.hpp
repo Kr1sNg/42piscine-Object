@@ -10,6 +10,10 @@ class Professor : public Staff
   private:
     Course *_currentCourse;
 
+    Professor(void) {};
+    Professor(Professor const &src);
+    Professor &operator=(Professor const &rhs);
+
   public:
     Professor(const std::string &p_name)
         : Staff(p_name), _currentCourse(NULL) {};

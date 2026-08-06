@@ -8,11 +8,17 @@ class Form
   protected:
     FormType _formType;
     bool _isSigned; // to track if a Staff signed it
+    bool _isFilled;
+
+  private:
+    Form(void) {};
+    Form(Form const &src);
+    Form &operator=(Form const &rhs);
 
   public:
+    Form(FormType p_formType)
+        : _formType(p_formType), _isSigned(false), _isFilled(false) {};
     virtual ~Form() {};
-
-    Form(FormType p_formType) : _formType(p_formType), _isSigned(false) {};
 
     virtual void execute() = 0;
 
@@ -30,6 +36,11 @@ class Form
     FormType getType() const
     {
         return _formType;
+    }
+
+    bool isFilled() const
+    {
+        return _isFilled;
     }
 };
 
