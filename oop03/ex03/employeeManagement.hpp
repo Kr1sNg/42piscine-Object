@@ -24,8 +24,10 @@ class EmployeeManager
 
     void removeEmployee(Employee *e)
     {
-        _employees.erase(std::remove(_employees.begin(), _employees.end(), e),
-                         _employees.end());
+        if (e)
+            _employees.erase(
+                std::remove(_employees.begin(), _employees.end(), e),
+                _employees.end());
     };
 
     void executeWorkday()

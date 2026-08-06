@@ -1,13 +1,7 @@
 #ifndef FORM_HPP
 #define FORM_HPP
 
-enum FormType
-{
-    CourseFinished,
-    NeedMoreClassRoom,
-    NeedCourseCreation,
-    SubscriptionToCourse
-};
+#include "../enums.hpp"
 
 class Form
 {

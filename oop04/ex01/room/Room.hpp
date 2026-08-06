@@ -36,7 +36,8 @@ class Room
         if (p)
         {
             _occupants.erase(
-                std::remove(_occupants.begin(), _occupants.end(), p));
+                std::remove(_occupants.begin(), _occupants.end(), p),
+                _occupants.end());
             p->setRoom(NULL);
         }
     };

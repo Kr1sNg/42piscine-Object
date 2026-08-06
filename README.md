@@ -473,7 +473,7 @@ There are three main groups of patterns:
 - Creational Patterns: (su ra doi cua cac entities)
   - Abstract Factory
   - Builder: Separate the construction of a complex object from its representation so that the same construction process can create different types of representations.
-  - Factory Method\*
+  - Factory Method\* : Decides what to instantiate.
   - Prototype
   - Singleton\* : One instance exists.
 
@@ -551,10 +551,14 @@ int main() {
 - The `getInstance()` method checks if the instance exists; if not, it creates and returns it.
 - Copy constructor and assignment operator are deleted to prevent copying the Singleton instance.
 
-
----
-
 ### Factory
+
+The Factory Method Pattern is a creational design pattern that provides an interface for creating objects while allowing subclasses or factory classes to decide which object to instantiate.
+
+- It hides the details of object creation from the client and allows different object types to be created through a common interface.
+- It improves flexibility and maintainability by enabling object creation to be decided dynamically at runtime.
+
+The Factory Method Pattern is commonly used when object creation needs to be flexible, centralized, and independent from the client code.
 
 Instead of
 
@@ -570,9 +574,29 @@ you ask a factory:
 Animal* animal = factory.create("Dog");
 ```
 
-The factory decides what to instantiate.
+### Command
 
----
+The Command Pattern is a behavioral design pattern that focuses on encapsulating a request as an object, thereby decoupling the sender of the request from the receiver.
+
+This pattern allows you to parameterize objects with commands, delay or queue a request's execution, and support undoable operations.
+
+- Command Interface or Abstract Class: This is an interface or abstract class that declares an execute method, defining the contract for concrete commands. It ensures that all commands have a method to perform their actions.
+- Concrete Command: Concrete command classes implement the Command interface or inherit from the abstract class. Each concrete command encapsulates a specific action to be performed. For instance, you might have concrete commands to turn on lights, open files, or send messages.
+- Receiver: The receiver is responsible for performing the actual work when a command is executed. It knows how to carry out the requested action. For example, in a home automation system, the receiver could be a "Light" object that understands how to turn on and off.
+- Invoker: The invoker is responsible for triggering the execution of commands. It holds references to the commands and can execute them. It acts as an intermediary between the sender (client) and the receiver, ensuring that the sender remains decoupled from the receiver.
+
+
+```
+Undo
+
+Redo
+
+Copy
+
+Paste
+```
+
+Each operation becomes a command that can be stored, queued, or reversed.
 
 ### Observer
 
@@ -611,22 +635,6 @@ BubbleSort
 Choose the algorithm at runtime without changing client code.
 
 ---
-
-### Command
-
-Encapsulates an action as an object.
-
-```
-Undo
-
-Redo
-
-Copy
-
-Paste
-```
-
-Each operation becomes a command that can be stored, queued, or reversed.
 
 - Module 04 - Design Pattern
 
