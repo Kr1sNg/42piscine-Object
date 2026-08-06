@@ -5,12 +5,9 @@
 
 class Courtyard : public Room
 {
-  private:
   public:
-    Courtyard(void);
-    ~Courtyard();
-    Courtyard(Courtyard const &src);
-    Courtyard &operator=(Courtyard const &rhs);
+    Courtyard(long long id) : Room(id) {};
+    ~Courtyard() {};
 };
 
 #endif // COURTYARD_HPP

@@ -2,6 +2,7 @@
 #define STUDENT_HPP
 
 #include "Person.hpp"
+#include <string>
 #include <vector>
 
 class Course;
@@ -13,11 +14,8 @@ class Student : public Person
     std::vector<Course *> _subscribedCourse;
 
   public:
-    Student(void);
-    Student(/* args */);
-    ~Student();
-    Student(Student const &src);
-    Student &operator=(Student const &rhs);
+    Student(const std::string &p_name) : Person(p_name) {};
+    ~Student() {};
 
     void attendClass(Classroom *p_classroom);
     void exitClass();

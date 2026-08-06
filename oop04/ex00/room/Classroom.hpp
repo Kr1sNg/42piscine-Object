@@ -1,9 +1,8 @@
 #ifndef CLASSROOM_HPP
 #define CLASSROOM_HPP
 
+#include "../course/Course.hpp"
 #include "Room.hpp"
-
-class Course;
 
 class Classroom : public Room
 {
@@ -11,12 +10,13 @@ class Classroom : public Room
     Course *_currentCourse;
 
   public:
-    Classroom(void) {};
+    Classroom(long long id) : Room(id), _currentCourse(NULL) {};
     ~Classroom() {};
-    Classroom(Classroom const &src);
-    Classroom &operator=(Classroom const &rhs);
 
-    void assignCourse(Course *p_course);
+    void assignCourse(Course *p_course)
+    {
+        _currentCourse = p_course;
+    };
 };
 
 #endif // CLASSROOM_HPP

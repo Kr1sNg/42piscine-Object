@@ -1,9 +1,7 @@
 #ifndef ENUMS
 #define ENUMS
 
-
-
-enum class Event
+enum Event
 {
     RingBell
 };

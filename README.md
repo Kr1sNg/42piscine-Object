@@ -460,13 +460,11 @@ TouchScreen
 
 can all be substituted.
 
-
 ## Module 04 - Design Patterns
 
 Design patterns are **proven solutions to recurring software design problems**. They are not code you copy, but reusable ideas.
 
 The most influential collection was published by the **Gang of Four** (Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides).
-
 
 ### Design Pattern Catalog
 
@@ -475,26 +473,26 @@ There are three main groups of patterns:
 - Creational Patterns: (su ra doi cua cac entities)
   - Abstract Factory
   - Builder: Separate the construction of a complex object from its representation so that the same construction process can create different types of representations.
-  - Factory Method*
+  - Factory Method\*
   - Prototype
-  - Singleton*
+  - Singleton\* : One instance exists.
 
 - Structural Patterns: (lap ghep => bien manh roi rac thanh bo khung vung chac chiu dung moi su thay doi cua yeu cau)
   - Adapter: Adapt an existing interface to a new expected interface.
   - Bridge: Decouple an abstraction from its implementation so that they can vary independently.
   - Composite
   - Decorator
-  - Facade*
+  - Facade\*
   - Flyweight: Share objects to conserve memory.
   - Proxy
 
 - Behavioral Patterns: (dinh hinh cach cac bo phan giao tiep)
   - Chain of Responsibility
-  - Command*: Encapsulate an action as an object, allowing the handling of this action to be parameterized.
+  - Command\* : Encapsulate an action as an object, allowing the handling of this action to be parameterized.
   - Interpreter
   - Iterator
-  - Mediator*
-  - Observer*
+  - Mediator\*
+  - Observer\*
   - State
   - Strategy
   - Template Method: Define a common method structure, but allow subclasses to override some steps.
@@ -504,15 +502,55 @@ Some common patterns include:
 
 ### Singleton
 
-One instance exists.
+The Singleton Pattern is a creational design pattern that ensures only one instance of a class exists throughout the application. It also provides a global access point to that instance, helping maintain consistency and controlled resource usage.
 
+- Used when only one object is required across the system, such as a logger, configuration manager, or cache manager.
+- Helps avoid the overhead of creating multiple expensive objects like database connections or thread pools.
+
+```cpp
+#include <iostream>
+
+class Singleton {
+private:
+    static Singleton* instance;
+
+    // Private constructor
+    Singleton() {
+        std::cout << "Singleton instance created.\n";
+    }
+
+    // Delete copy constructor and assignment
+    Singleton(const Singleton&) = delete;
+    Singleton& operator=(const Singleton&) = delete;
+
+public:
+    static Singleton* getInstance() {
+        if (instance == nullptr)
+            instance = new Singleton();
+        return instance;
+    }
+
+    void showMessage() {
+        std::cout << "Hello from Singleton!" << std::endl;
+    }
+};
+
+Singleton* Singleton::instance = nullptr;
+
+int main() {
+    Singleton* s1 = Singleton::getInstance();
+    s1->showMessage();
+
+    Singleton* s2 = Singleton::getInstance();
+    std::cout << (s1 == s2); // Will print 1 (true)
+    return 0;
+}
 ```
-Logger
 
-Configuration
+- The class has a private constructor and a static pointer to ensure only one instance is created.
+- The `getInstance()` method checks if the instance exists; if not, it creates and returns it.
+- Copy constructor and assignment operator are deleted to prevent copying the Singleton instance.
 
-GameSettings
-```
 
 ---
 
@@ -590,8 +628,6 @@ Paste
 
 Each operation becomes a command that can be stored, queued, or reversed.
 
-
-
 - Module 04 - Design Pattern
 
   This module will introduce you to the Gang of Four design patterns.
@@ -603,8 +639,6 @@ Each operation becomes a command that can be stored, queued, or reversed.
 ## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
 
 ---
-
-
 
 ---
 

@@ -21,8 +21,14 @@ class Person
     };
 
     // Used by Room to update Person's location
-    void setRoom(Room *p_room) {
+    void setRoom(Room *p_room)
+    {
         _currentRoom = p_room;
+    };
+
+    const std::string &getName() const
+    {
+        return _name;
     };
 };
 

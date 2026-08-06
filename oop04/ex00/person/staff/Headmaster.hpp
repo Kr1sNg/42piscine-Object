@@ -4,21 +4,20 @@
 #include "Staff.hpp"
 #include <vector>
 
-class Form;
-
 class Headmaster : public Staff
 {
   private:
     std::vector<Form *> _formToValidate;
 
   public:
-    Headmaster(void);
-    Headmaster(/* args */);
-    ~Headmaster();
-    Headmaster(Headmaster const &src);
-    Headmaster &operator=(Headmaster const &rhs);
+    Headmaster(const std::string &p_name) : Staff(p_name) {};
+    ~Headmaster() {};
 
-    void receiveForm(Form *p_form);
+    void receiveForm(Form *p_form)
+    {
+        if (p_form)
+            _formToValidate.push_back(p_form);
+    };
 };
 
 #endif // HEADMASTER_HPP
