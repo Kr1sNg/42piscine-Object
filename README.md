@@ -585,7 +585,6 @@ This pattern allows you to parameterize objects with commands, delay or queue a 
 - Receiver: The receiver is responsible for performing the actual work when a command is executed. It knows how to carry out the requested action. For example, in a home automation system, the receiver could be a "Light" object that understands how to turn on and off.
 - Invoker: The invoker is responsible for triggering the execution of commands. It holds references to the commands and can execute them. It acts as an intermediary between the sender (client) and the receiver, ensuring that the sender remains decoupled from the receiver.
 
-
 ```
 Undo
 
@@ -597,6 +596,11 @@ Paste
 ```
 
 Each operation becomes a command that can be stored, queued, or reversed.
+
+### Mediator
+
+Mediator pattern defines an object, the mediator, to centralize communication between various components, instead of having them communicate through the mediator, facilitating better maintainability and flexibility in the system architecture.
+
 
 ### Observer
 

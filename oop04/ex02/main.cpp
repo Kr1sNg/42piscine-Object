@@ -3,7 +3,7 @@
 // requested.
 
 // Command Pattern (The Forms): The Headmaster doesn't need to know what the
-// form does. The Headmaster just signs it and calls `execute()`. All the logic
+// form does. The Headmaster just, receives, signs it and calls `execute()`. All the logic
 // of what happens is encapsulated inside the form itself.
 
 #include "form/Form.hpp"
