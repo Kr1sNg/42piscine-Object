@@ -11,7 +11,7 @@ class Classroom;
 class Student : public Person
 {
   private:
-    std::vector<Course *> _subscribedCourse;
+    std::vector<Course *> _subscribedCourses;
 
   public:
     Student(const std::string &p_name) : Person(p_name) {};

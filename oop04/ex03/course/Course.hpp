@@ -15,10 +15,12 @@ class Course
     int _numberOfClassToGraduate;
     int _maximumNumberOfStudent;
 
+    int _sessionConducted;
+
   public:
     Course(const std::string &p_name)
         : _name(p_name), _responsable(NULL), _numberOfClassToGraduate(10),
-          _maximumNumberOfStudent(25) {};
+          _maximumNumberOfStudent(25), _sessionConducted(0) {};
     ~Course() {};
 
     void assign(Professor *p_professor)
@@ -37,14 +39,20 @@ class Course
         return _name;
     };
 
-    void getInfo()
+    void conductClassSession()
     {
-        std::cout << "Info Couse: " << _name << " by "
-                  << _responsable->getName()
-                  << ", has number of class to graduate is "
-                  << _numberOfClassToGraduate << " and receives maximum "
-                  << _maximumNumberOfStudent << " students." << std::endl;
-    }
+        _sessionConducted++;
+    };
+
+    bool isReadyForGraduation() const
+    {
+        return _sessionConducted >= _numberOfClassToGraduate;
+    };
+
+    const std::vector<Student *> &getStudtents() const
+    {
+        return _students;
+    };
 };
 
 #endif // COURSE_HPP

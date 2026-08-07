@@ -2,10 +2,10 @@
 #define HEADMASTER_HPP
 
 #include "../../course/Course.hpp"
-#include "../../room/Classroom.hpp"
 #include "../../form/Form.hpp"
-#include "Staff.hpp"
+#include "../../room/Classroom.hpp"
 #include "Secretary.hpp"
+#include "Staff.hpp"
 #include <algorithm>
 #include <vector>
 
@@ -28,7 +28,10 @@ class Headmaster : public Staff
     void receiveForm(Form *p_form)
     {
         if (p_form)
+        {
+            p_form->setTarget(this);
             _formToValidate.push_back(p_form);
+        };
     };
 
     void signForm(Form &form) const
@@ -106,6 +109,17 @@ class Headmaster : public Staff
 
     // Require professor to do class
     void requireClass(Professor *p);
+
+    void processAllForm()
+    {
+        while (!_formToValidate.empty())
+        {
+            Form *f = _formToValidate.front();
+
+            signForm(*f);
+            executeForm(*f);
+        };
+    };
 };
 
 #endif // HEADMASTER_HPP
