@@ -17,6 +17,11 @@ class Classroom : public Room
     {
         _currentCourse = p_course;
     };
+
+    bool hasCourse(void)
+    {
+        return (_currentCourse);
+    }
 };
 
 #endif // CLASSROOM_HPP

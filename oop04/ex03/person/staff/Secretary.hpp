@@ -1,11 +1,10 @@
 #ifndef SECRETARY_HPP
 #define SECRETARY_HPP
 
-#include "../../form/CourseFinishedForm.hpp"
-#include "../../form/NeedCourseCreationForm.hpp"
-#include "../../form/NeedMoreClassRoomForm.hpp"
-#include "../../form/SubscriptionToCourseForm.hpp"
 #include "Staff.hpp"
+#include "../../enums.hpp"
+
+class Form;
 
 class Secretary : public Staff
 {
@@ -18,21 +17,7 @@ class Secretary : public Staff
     Secretary(const std::string &p_name) : Staff(p_name) {};
     ~Secretary() {};
 
-    Form *createForm(FormType p_formType)
-    {
-        switch (p_formType)
-        {
-        case CourseFinished:
-            return (new CourseFinishedForm());
-        case NeedCourseCreation:
-            return (new NeedCourseCreationForm());
-        case NeedMoreClassRoom:
-            return (new NeedMoreClassRoomForm());
-        case SubscriptionToCourse:
-            return (new SubscriptionToCourseForm());
-        }
-        return (NULL);
-    };
+    Form *createForm(FormType p_formType);
 
     void archiveForm(Form *p_form);
 };

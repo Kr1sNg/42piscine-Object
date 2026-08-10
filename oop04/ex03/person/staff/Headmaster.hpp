@@ -1,13 +1,16 @@
 #ifndef HEADMASTER_HPP
 #define HEADMASTER_HPP
 
-#include "../../course/Course.hpp"
-#include "../../form/Form.hpp"
-#include "../../room/Classroom.hpp"
-#include "Secretary.hpp"
+#include "../../enums.hpp"
 #include "Staff.hpp"
 #include <algorithm>
 #include <vector>
+
+class Form;
+class Course;
+class Classroom;
+class Secretary;
+class Professor;
 
 class Headmaster : public Staff
 {
@@ -25,54 +28,10 @@ class Headmaster : public Staff
     Headmaster(const std::string &p_name) : Staff(p_name), _secretary(NULL) {};
     ~Headmaster() {};
 
-    void receiveForm(Form *p_form)
-    {
-        if (p_form)
-        {
-            p_form->setTarget(this);
-            _formToValidate.push_back(p_form);
-        };
-    };
-
-    void signForm(Form &form) const
-    {
-        if (std::find(_formToValidate.begin(), _formToValidate.end(), &form) ==
-            _formToValidate.end())
-        {
-            std::cout << "[ERROR] Headmaster '" << _name
-                      << "' refused to sign this. It was not "
-                         "officially submitted on his desk."
-                      << std::endl;
-            return;
-        }
-        if (!form.isFilled())
-        {
-            std::cout << "[ERROR] Headmaster '" << _name
-                      << "' refused to sign this. It was not "
-                         "filled."
-                      << std::endl;
-            return;
-        }
-        form.beSigned();
-        std::cout << "[SUCCESS] Headmaster '" << _name << "' signed the form."
-                  << std::endl;
-    };
-
-    void executeForm(Form &form)
-    {
-        if (!form.isSigned())
-        {
-            std::cout << "[ERROR] Headmaster '" << _name
-                      << "' cannot execute an unsigned form!" << std::endl;
-            return;
-        }
-        std::cout << "[SUCCESS] Headmaster '" << _name
-                  << "' is executing the form..." << std::endl;
-        form.execute();
-        _formToValidate.erase(
-            std::remove(_formToValidate.begin(), _formToValidate.end(), &form),
-            _formToValidate.end());
-    };
+    void receiveForm(Form *p_form);
+    void signForm(Form &form) const;
+    void executeForm(Form &form);
+    void processAllForm();
 
     void setSecretary(Secretary *s)
     {
@@ -81,12 +40,7 @@ class Headmaster : public Staff
     };
 
     // Mediator -> ask a new form for requester
-    Form *requestNewForm(FormType type)
-    {
-        if (_secretary)
-            return _secretary->createForm(type);
-        return NULL;
-    };
+    Form *requestNewForm(FormType type);
 
     void addCourse(Course *c)
     {
@@ -98,28 +52,22 @@ class Headmaster : public Staff
     {
         if (r)
             _schoolClassrooms.push_back(r);
-    }
+    };
 
-    Classroom *getEmptyClassroom()
+    Course *getAnyCourse()
     {
-        if (_schoolClassrooms.empty())
-            return (NULL);
-        return _schoolClassrooms[0];
-    }
+        if (!_schoolCourses.empty())
+            return _schoolCourses.back();
+        return (NULL);
+    };
+
+    Classroom *getEmptyClassroom();
 
     // Require professor to do class
     void requireClass(Professor *p);
 
-    void processAllForm()
-    {
-        while (!_formToValidate.empty())
-        {
-            Form *f = _formToValidate.front();
-
-            signForm(*f);
-            executeForm(*f);
-        };
-    };
+    void removeClassroom(Classroom *cl);
+    void removeCourse(Course *c);
 };
 
 #endif // HEADMASTER_HPP

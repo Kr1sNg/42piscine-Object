@@ -2,13 +2,14 @@
 #define FORM_HPP
 
 #include "../enums.hpp"
-#include "../person/staff/Headmaster.hpp"
+
+class Headmaster;
 
 class Form
 {
   protected:
     FormType _formType;
-    bool _isSigned; // to track if a Staff signed it
+    bool _isSigned;
     bool _isFilled;
     Headmaster *_targetHM;
 
@@ -18,9 +19,7 @@ class Form
     Form &operator=(Form const &rhs);
 
   public:
-    Form(FormType p_formType)
-        : _formType(p_formType), _isSigned(false), _isFilled(false),
-          _targetHM(NULL) {};
+    Form(FormType p_formType);
     virtual ~Form() {};
 
     virtual void execute() = 0;
@@ -46,10 +45,11 @@ class Form
         return _isFilled;
     };
 
-    // Headmaster injects himself into the form before execution
+    // Headmaster set himself into the form before execution
     void setTarget(Headmaster *hm)
     {
-        _targetHM = hm;
+        if (hm)
+            _targetHM = hm;
     };
 };
 

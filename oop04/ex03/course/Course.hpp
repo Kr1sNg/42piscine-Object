@@ -1,10 +1,11 @@
 #ifndef COURSE_HPP
 #define COURSE_HPP
 
-#include "../person/Student.hpp"
-#include "../person/staff/Professor.hpp"
 #include <string>
 #include <vector>
+
+class Professor;
+class Student;
 
 class Course
 {
@@ -18,9 +19,7 @@ class Course
     int _sessionConducted;
 
   public:
-    Course(const std::string &p_name)
-        : _name(p_name), _responsable(NULL), _numberOfClassToGraduate(10),
-          _maximumNumberOfStudent(25), _sessionConducted(0) {};
+    Course(const std::string &p_name);
     ~Course() {};
 
     void assign(Professor *p_professor)
@@ -46,13 +45,18 @@ class Course
 
     bool isReadyForGraduation() const
     {
-        return _sessionConducted >= _numberOfClassToGraduate;
+        return _sessionConducted > _numberOfClassToGraduate;
     };
 
     const std::vector<Student *> &getStudtents() const
     {
         return _students;
     };
+
+    int getCurrentSession() const
+    {
+        return _sessionConducted;
+    }
 };
 
 #endif // COURSE_HPP

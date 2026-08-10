@@ -1,12 +1,13 @@
 #ifndef STUDENT_HPP
 #define STUDENT_HPP
 
-#include "staff/Headmaster.hpp"
+#include "Person.hpp"
 #include <string>
 #include <vector>
 
 class Course;
 class Classroom;
+class Headmaster;
 
 class Student : public Person
 {
@@ -23,31 +24,38 @@ class Student : public Person
     Student(const std::string &p_name) : Person(p_name), _mediator(NULL) {};
     ~Student() {};
 
+    void requestSubscription(Course *p_course);
+    void tryToJoinCourse();
+    void attendClass(Classroom *p_classroom);
+
     void setMediator(Headmaster *hm)
     {
         if (hm)
             _mediator = hm;
     };
 
-    void requestSubscription(Course *p_course)
+    void exitClass()
     {
-        Form *f = _mediator->requestNewForm(SubscriptionToCourse);
-        if (SubscriptionToCourseForm *stcf =
-                dynamic_cast<SubscriptionToCourseForm *>(f))
-        {
-            stcf->fill(this, p_course);
-            _mediator->receiveForm(f);
-        }
+        if (_currentRoom)
+            _currentRoom->exit(this);
     };
-
-    void attendClass(Classroom *p_classroom);
-    void exitClass();
 
     void graduate(Course *p_course)
     {
         if (p_course)
+        {
             _graduatedCourses.push_back(p_course);
+            _subscribedCourses.erase(std::remove(_subscribedCourses.begin(),
+                                                 _subscribedCourses.end(),
+                                                 p_course),
+                                     _subscribedCourses.end());
+        }
     };
+
+    void addCourse(Course *c)
+    {
+        _subscribedCourses.push_back(c);
+    }
 };
 
 #endif // STUDENT_HPP

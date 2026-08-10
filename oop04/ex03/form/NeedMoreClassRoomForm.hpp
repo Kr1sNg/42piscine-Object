@@ -22,20 +22,7 @@ class NeedMoreClassRoomForm : public Form
         _isFilled = true;
     };
 
-    void execute()
-    {
-        if (!isSigned())
-        {
-            std::cout << "[FORM-ERROR] Cannot allocate room for '"
-                      << _capacityRequired << "' students: Form not signed!"
-                      << std::endl;
-            return;
-        }
-        std::cout << "[FORM-SUCCESS] A new classroom with capacity "
-                  << _capacityRequired << " has been allocated." << std::endl;
-        _isFilled = false;
-        _isSigned = false;
-    };
+    void execute();
 };
 
 #endif // NEEDMORECLASSROOMFORM_HPP

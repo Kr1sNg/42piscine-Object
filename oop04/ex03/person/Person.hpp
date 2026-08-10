@@ -1,9 +1,8 @@
 #ifndef PERSON_HPP
 #define PERSON_HPP
 
+#include "../room/Room.hpp"
 #include <string>
-
-class Room;
 
 class Person
 {

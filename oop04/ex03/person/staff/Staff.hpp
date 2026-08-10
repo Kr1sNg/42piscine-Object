@@ -1,10 +1,11 @@
 #ifndef STAFF_HPP
 #define STAFF_HPP
 
-#include "../../form/Form.hpp"
 #include "../Person.hpp"
 #include <iostream>
 #include <string>
+
+class Form;
 
 class Staff : public Person
 {
@@ -19,14 +20,7 @@ class Staff : public Person
     Staff(const std::string &p_name) : Person(p_name) {};
     virtual ~Staff() {};
 
-    void sign(Form *p_form)
-    {
-        if (p_form)
-        {
-            p_form->beSigned();
-            std::cout << _name << " signed the form." << std::endl;
-        }
-    };
+    void sign(Form *p_form);
 };
 
 #endif // STAFF_HPP
