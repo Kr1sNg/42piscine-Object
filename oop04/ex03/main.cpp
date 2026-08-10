@@ -23,10 +23,6 @@ int main(void)
 
     Student chris("Christopher Nolan");
     chris.setMediator(&gero);
-    Student emily("Emily de Paris");
-    emily.setMediator(&gero);
-    Student tom("Tom Holland");
-    tom.setMediator(&gero);
 
     std::cout << "\n-- 1. HM requires class, Prof has no course. --"
               << std::endl;

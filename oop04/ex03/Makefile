@@ -10,15 +10,7 @@ RESET = \033[0m
 NAME 			= Mediator
 
 # Source Files
-SRCS     	= main.cpp \
-						course/Course.cpp \
-						form/Form.cpp form/CourseFinishedForm.cpp form/NeedCourseCreationForm.cpp \
-						form/NeedMoreClassRoomForm.cpp \
-						form/SubscriptionToCourseForm.cpp \
-						person/Student.cpp person/staff/Staff.cpp person/staff/Headmaster.cpp \
-						person/staff/Professor.cpp \
-						person/staff/Secretary.cpp \
-						room/Room.cpp \
+SRCS 			= $(shell find . -type f -name "*.cpp")
 
 # Object Files
 OBJS 			= $(SRCS:.cpp=.o)

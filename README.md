@@ -601,8 +601,14 @@ Each operation becomes a command that can be stored, queued, or reversed.
 
 Mediator pattern defines an object, the mediator, to centralize communication between various components, instead of having them communicate through the mediator, facilitating better maintainability and flexibility in the system architecture.
 
-
 ### Observer
+
+The Observer Pattern is a behavioral design pattern where:
+
+- One object (Subject) holds the main data.
+- Many other objects (Observers) want to be notified whenever that data changes.
+
+This is called a "One-to-Many" relationship.
 
 Used heavily in GUI frameworks.
 
