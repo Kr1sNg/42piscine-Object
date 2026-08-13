@@ -482,7 +482,7 @@ There are three main groups of patterns:
   - Bridge: Decouple an abstraction from its implementation so that they can vary independently.
   - Composite
   - Decorator
-  - Facade\*
+  - Facade\* : Different algorithms sharing the same interface.
   - Flyweight: Share objects to conserve memory.
   - Proxy
 
@@ -626,11 +626,11 @@ Logger
 
 Clicking the button notifies all observers.
 
----
+### Facade
 
-### Strategy
+Facade provides a simplified and unified interface to a set of interfaces or subsystems withit in a larger system, making it easier to use and reducing the complexity of the system for clients.
 
-Different algorithms sharing the same interface.
+It acts as a facade or entry point to a more complex system, shielding clients from its intricacies.
 
 ```
 Sort

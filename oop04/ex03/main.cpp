@@ -62,7 +62,7 @@ int main(void)
     for (int day = 0; day < 5; ++day)
     {
         gero.requireClass(&sherpa);
-        // At the end of Day 10, the Professor submits graduation forms,
+        // At the end of course, the Professor submits graduation forms,
         // so the Headmaster must process the inbox!
         gero.processAllForm();
     }

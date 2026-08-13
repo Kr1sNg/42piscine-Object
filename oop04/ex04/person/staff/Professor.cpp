@@ -37,8 +37,7 @@ void Professor::doClass()
     room->assignCourse(_currentCourse);
     std::cout << "[PROF - '" << _name << "']: is teaching "
               << _currentCourse->getName() << " session "
-              << _currentCourse->getCurrentSession() << " in the classroom "
-              << room->getID() << "." << std::endl;
+              << _currentCourse->getCurrentSession() << "." << std::endl;
     _currentCourse->conductClassSession();
 
     // 4. check if stds have reached the graduation requirement
