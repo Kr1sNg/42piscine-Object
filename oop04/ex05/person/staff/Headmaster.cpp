@@ -5,6 +5,22 @@
 #include "Professor.hpp"
 #include "Secretary.hpp"
 
+Headmaster::~Headmaster()
+{
+    for (size_t i = 0; i < _formToValidate.size(); ++i)
+    {
+        delete _formToValidate[i];
+    }
+    for (size_t i = 0; i < _schoolCourses.size(); ++i)
+    {
+        delete _schoolCourses[i];
+    }
+    for (size_t i = 0; i < _schoolClassrooms.size(); ++i)
+    {
+        delete _schoolClassrooms[i];
+    }
+}
+
 void Headmaster::receiveForm(Form *p_form)
 {
     if (p_form)
@@ -14,9 +30,9 @@ void Headmaster::receiveForm(Form *p_form)
     };
 };
 
-void Headmaster::signForm(Form &form) const
+void Headmaster::signForm(Form *form) const
 {
-    if (std::find(_formToValidate.begin(), _formToValidate.end(), &form) ==
+    if (std::find(_formToValidate.begin(), _formToValidate.end(), form) ==
         _formToValidate.end())
     {
         std::cout << "[ERROR] Headmaster '" << _name
@@ -25,7 +41,7 @@ void Headmaster::signForm(Form &form) const
                   << std::endl;
         return;
     }
-    if (!form.isFilled())
+    if (!form || !form->isFilled())
     {
         std::cout << "[ERROR] Headmaster '" << _name
                   << "' refused to sign this. It was not "
@@ -33,14 +49,14 @@ void Headmaster::signForm(Form &form) const
                   << std::endl;
         return;
     }
-    form.beSigned();
+    form->beSigned();
     std::cout << "[SUCCESS] Headmaster '" << _name << "' signed the form."
               << std::endl;
 };
 
-void Headmaster::executeForm(Form &form)
+void Headmaster::executeForm(Form *form)
 {
-    if (!form.isSigned())
+    if (!form || !form->isSigned())
     {
         std::cout << "[ERROR] Headmaster '" << _name
                   << "' cannot execute an unsigned form!" << std::endl;
@@ -48,10 +64,11 @@ void Headmaster::executeForm(Form &form)
     }
     std::cout << "[SUCCESS] Headmaster '" << _name
               << "' is executing the form..." << std::endl;
-    form.execute();
+    form->execute();
     _formToValidate.erase(
-        std::remove(_formToValidate.begin(), _formToValidate.end(), &form),
+        std::remove(_formToValidate.begin(), _formToValidate.end(), form),
         _formToValidate.end());
+    delete form;
 };
 
 void Headmaster::processAllForm()
@@ -62,8 +79,8 @@ void Headmaster::processAllForm()
         if ((*it)->getType() != CourseFinished)
         {
             Form *f = *it;
-            signForm(*f);
-            executeForm(*f);
+            signForm(f);
+            executeForm(f);
             it = _formToValidate.begin();
         }
         else
@@ -79,8 +96,8 @@ void Headmaster::processGraduation()
         if ((*it)->getType() == CourseFinished)
         {
             Form *f = *it;
-            signForm(*f);
-            executeForm(*f);
+            signForm(f);
+            executeForm(f);
             it = _formToValidate.begin();
         }
         else

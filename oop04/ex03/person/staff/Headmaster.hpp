@@ -26,11 +26,11 @@ class Headmaster : public Staff
 
   public:
     Headmaster(const std::string &p_name) : Staff(p_name), _secretary(NULL) {};
-    ~Headmaster() {};
+    ~Headmaster();
 
     void receiveForm(Form *p_form);
-    void signForm(Form &form) const;
-    void executeForm(Form &form);
+    void signForm(Form *form) const;
+    void executeForm(Form *form);
     void processAllForm();
 
     void setSecretary(Secretary *s)
