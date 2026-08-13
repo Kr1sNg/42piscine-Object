@@ -2,6 +2,8 @@
 
 42s' piscine of Object oriented programming
 
+---
+
 ## Module 00 - Encapsulation
 
 This module will introduce you to the concept of encapsulation.
@@ -288,6 +290,8 @@ This arrow convention is used to facilitate reading and understanding of the dia
   - `#`: protected attribute
   - `*`: italicized / pure virtual
 
+---
+
 ## Module 03 - SOLID Principles
 
 These are five design principles proposed by Robert C. Martin that make software easier to maintain, test, and extend.
@@ -459,6 +463,8 @@ TouchScreen
 ```
 
 can all be substituted.
+
+---
 
 ## Module 04 - Design Patterns
 
@@ -646,21 +652,33 @@ Choose the algorithm at runtime without changing client code.
 
 ---
 
-- Module 04 - Design Pattern
+## Module 05 - Train yourself
 
-  This module will introduce you to the Gang of Four design patterns.
+Create a program that simulates a complex railway network with multiple trains operating simultaneously, using:
 
-- Module 05 - Pratical work
+- Multiple UML diagrams
+- Encapsulated classes/structures
+- Design patterns implementations
+- Smart use of attributes property.
 
-  This module is an exercice to use what you will have learned in the previous 5 modules.
+### 1 - Introduction
 
-## These modules describe concepts that go **beyond learning C++ syntax**. They teach you **how to design software**, not just write code. Here's an overview of each one, with examples that are relevant to the 42 C++ modules.
+The main goal is to estimate the average travel time between two points in the network while managing train overtaking and implementing a pathfinding system to determine optimal routes between stations.
+
+### 2 - Requirement
+
+Program should fulfill the requirements:
+
+    - Allow defining a railway network composed of multiple cities and rail segments.
+    - Model trains with a name, a unique identifier (ID), and performance characteristics (maximum acceleration force and maximum brake force).
+    - Include a maximum allowed speed for rail segments.
+    - Implement a random event generator that can occur in cities or on rail segments.
+    - 
+
 
 ---
 
----
-
-# How these topics fit together
+## How these topics fit together
 
 Think of them as layers of increasing abstraction:
 
@@ -685,9 +703,3 @@ SOLID (good architecture)
       ▼
 Design Patterns (reusable solutions)
 ```
-
-For your journey through the 42 C++ modules:
-
-- **Modules 00–04** focus on mastering C++ classes, encapsulation, inheritance, and polymorphism.
-- **SOLID principles** become especially relevant in Modules 03 and 04, where you'll design class hierarchies and use abstract base classes.
-- **Design patterns** are not explicitly required in the early modules, but you'll naturally encounter opportunities to apply patterns like **Strategy**, **Factory**, and **Observer** in larger projects such as **Cub3D**, **Minishell**, or future C++ applications. Understanding them will help you write code that is easier to extend and maintain.
