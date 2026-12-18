@@ -18,9 +18,10 @@ template <typename T> class Singletons
   public:
     ~Singletons() {};
 
+    // static methods -> means that this method is belonging to a class, not a object/instance
     static Singletons &getInstance()
     {
-        static Singletons instance;
+        static Singletons instance; // => Create static singleton object. Because it is static, the object is created only once and remains alive until the program terminates.
         return instance;
     };
 
