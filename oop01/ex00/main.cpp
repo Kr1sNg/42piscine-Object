@@ -89,6 +89,6 @@ int main(void)
     std::cout << "\n- The workshop is still open, waiting for new workers: -" << std::endl;
     townWorkshop.executeWorkDay(); // Should run safely, doing nothing, because the list is empty.
 
-    std::cout << "\n- The town is finally abandoned. (End of program) -" << std::endl;
+    std::cout << "\n- The town is finally abandoned. -" << std::endl;
     return 0;
 }
