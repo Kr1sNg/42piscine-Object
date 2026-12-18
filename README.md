@@ -1,67 +1,87 @@
-# 42piscine-Object
+# 42 Piscine - Object-Oriented Programming
 
-42s' piscine of Object oriented programming
+A practical introduction to **Object-Oriented Programming (OOP)** in C++, covering software design principles, object relationships, UML diagrams, SOLID principles, and design patterns.
 
----
+This repository contains notes, examples, and exercises from the 42 Piscine of Object-Oriented Programming.
 
-## Module 00 - Encapsulation
+## Table of Contents
 
-This module will introduce you to the concept of encapsulation.
-
-`Encapsulation` is the principle of hiding the internal state of an object and controlling access to it.
-
-Instead of letting everyone modify your data directly, you expose only what is necessary through public functions.
-
-### Benefits:
-
-- protects object state
-- prevents invalid values
-- easier debugging
-- implementation can change without affecting users
-
-### Real-world example
-
-Think of an ATM.
-
-You cannot directly change your account balance.
-
-You must use
-
-```
-Deposit
-Withdraw
-Transfer
-```
-
-The bank decides whether the operation is allowed.
+- [Overview](#overview)
+- [Module 00 — Encapsulation](#module-00--encapsulation)
+- [Module 01 — Relationships](#module-01--relationships)
+- [Module 02 — UML](#module-02--uml-unified-modeling-language)
+- [Module 03 — SOLID Principles](#module-03--solid-principles)
+- [Module 04 — Design Patterns](#module-04--design-patterns)
+- [Module 05 — Train Yourself](#module-05--train-yourself)
+- [How Everything Fits Together](#how-everything-fits-together)
 
 ---
 
-## Module 01 - Relationship
+## Overview
 
-This module will introduce you to how variables/attributes can be linked together, using specific kind of relationship.
+Object-Oriented Programming is a programming paradigm based on objects, which combine data (attributes) and behavior (methods).
 
-In Object Oriented Programming, objects can have relationships with one another, allowing them to interact and share data. The way objects are related to one another can be categorized into different types based on the degree of their dependence and ownership.
+| Module | Topic | Main concepts |
+|---|---|---|
+| 00 | Encapsulation | Data hiding, access control |
+| 01 | Relationships | Association, aggregation, composition, inheritance, dependency, interfaces |
+| 02 | UML | Class diagrams, relationships, visibility |
+| 03 | SOLID | Five software design principles |
+| 04 | Design Patterns | Creational, structural, behavioral patterns |
+| 05 | Train Yourself | Railway network simulation |
 
-There are several kinds of relationships:
+---
 
-### Association (The General Connection)
+# Module 00 — Encapsulation
 
-What it is: A broad, "loose" relationship where two separate classes are connected or use each other, but neither owns the other. They exist independently.
+## What is Encapsulation?
 
-Dependency: Weak. Both objects have their own independent lifecycle.
+Encapsulation is the principle of hiding the internal state of an object and controlling access to it.
 
-Example: CPU and Printer. They have a relationship where they collaborate to print documents, but neither object is dependent on the other and both can function independently.
+Instead of allowing everyone to modify data directly, a class exposes only what is necessary through public methods.
 
+### Benefits
+
+- Protects object state.
+- Prevents invalid values.
+- Makes debugging easier.
+- Allows implementation details to change without affecting users of the class.
+
+### Real-world example: ATM
+
+Think of a bank account. You cannot directly modify your account balance. Instead, you must use operations such as:
+
+- Deposit
+- Withdraw
+- Transfer
+
+The bank controls whether each operation is allowed.
+
+This is the idea behind encapsulation: **protect the data and control how it is accessed or modified.**
+
+---
+
+# Module 01 — Relationships
+
+Object-Oriented Programming allows objects to interact and share data through different types of relationships.
+
+These relationships describe how classes are connected, how dependent they are on each other, and who owns their lifetimes.
+
+## 1. Association — General Connection
+
+Association is a loose relationship between two independent classes.
+
+- Neither object owns the other.
+- Both objects have independent lifecycles.
+- They can interact without depending on each other's existence.
+
+Example: CPU and Printer.
+
+```text
+CPU -------- Printer
 ```
-CPU ---- Printer
-```
 
-A CPU can exist without printer, or connects to other printers.
-
-A Printer can exist without that CPU, or connects to other CPU.
-
-Example
+A CPU can exist without a printer and can connect to another printer. A printer can also exist without a particular CPU.
 
 ```cpp
 class Printer;
@@ -73,87 +93,93 @@ private:
 };
 ```
 
-### Aggregation (The "Has-A" Relationship)
+## 2. Aggregation — Has-A Relationship
 
-A specialized form of `association` that represents a whole-part relationship. However, it is a weak whole-part relationship. The "part" can exist independently of the "whole".
+Aggregation is a specialized form of association representing a whole-part relationship.
 
-Dependency: Moderate. One object contains another but doesn't own its lifetime. If the whole is destroyed, the part survives.
+- The whole contains or references a part.
+- The part can exist independently.
+- Destroying the whole does not necessarily destroy the part.
 
-Example: CPU and Screen. They have a loose relationship where the screen is a separate object associated with the computer to enhance capabilities, but can exist independently.
+Example: CPU and Screen.
 
-```
+```text
 CPU
  |
  +---- Screen
 ```
 
-Screen can exist without the CPU.
+The screen can exist independently of the CPU.
 
-```
-Screen
-```
-
-still exists after leaving.
-
-Usually
+A common C++ representation is a collection of pointers or references:
 
 ```cpp
 std::vector<Screen*>
 ```
 
-### Composition (The "Strict Whole-Part" Relationship)
+## 3. Composition — Strong Whole-Part Relationship
 
-The strongest relationship. It represents a whole-part relationship where the parts cannot exist independently of the whole.
+Composition represents a strong ownership relationship.
 
-Dependency: Strong/Critical. If the whole is destroyed, all its parts are destroyed along with it.
+- The whole owns its parts.
+- Parts are tied to the lifecycle of the whole.
+- Destroying the whole destroys its owned parts.
 
-Example: CPU and GPU. A strong relationship where the GPU is part of the computer and cannot exist without it.
+Example: CPU and GPU.
 
-```
+```text
 CPU
  |
  +---- GPU
 ```
 
-Destroying the CPU (computer) destroys the GPU.
-
 ```cpp
 class CPU
 {
-    private:
-        GPU gpu;
+private:
+    GPU gpu;
 };
 ```
 
-The GPU cannot exist alone.
+The GPU is stored directly as a member of CPU.
 
-### Inheritance / Inherence (The "Is-A" Relationship)
+## 4. Inheritance — Is-A Relationship
 
-What it is: A mechanism where a new class (child/subclass) is created by reusing and extending the properties and methods of an existing class (parent/superclass). It models an "is-a" hierarchy.
+Inheritance allows a new class (child/subclass) to reuse and extend the properties and methods of an existing class (parent/superclass).
 
-Dependency: Structural. The child class inherits code, reducing redundancy.
+It models an **is-a** relationship.
 
-Example: An `Animal` class is the parent, and a `Dog` class is the child. A `Dog` is an `Animal`, meaning it automatically inherits traits like `eat()` or `sleep()` while adding its own unique traits like `bark()`.
+Example: Animal and Dog.
 
-The CPU is the parent class and the processor object is the child class. The processor object inherits the properties and behaviors of the CPU class, such as the clock speed and number of cores. However, the processor object also specializes the properties and behaviors of the CPU by adding specific information such as the make and model of the processor.
-
+```text
+       Animal
+          |
+         Dog
 ```
+
+A Dog is an Animal, so it inherits common behavior such as `eat()` and `sleep()`, while adding its own behavior such as `bark()`.
+
+Another example:
+
+```text
 CPU
  |
-<inherit>
+ | Inheritance
  |
 Processor
 ```
 
-### Dependency
+A Processor inherits common CPU properties and behavior, such as clock speed and number of cores, while adding specific information such as manufacturer and model.
 
-Temporary relationship.
+## 5. Dependency — Temporary Relationship
 
-```
+Dependency is a temporary relationship where one class uses another class to perform an operation.
+
+```text
 Printer
-      ^
-      |
- Document
+   ^
+   |
+Document
 ```
 
 ```cpp
@@ -163,179 +189,220 @@ Document document;
 printer.print(document);
 ```
 
-Printer uses Document only during the call.
+The Printer uses the Document during the method call without necessarily owning it.
 
-### Virtual Class (Virtual Base Class)
+## 6. Virtual Base Class — Diamond Problem
 
-In C++, a virtual class usually refers to a virtual base class used to solve the "Diamond Problem" in multiple inheritance.
-A "virtual class" (virtual base class) is not defined by how the class is written, but by how **another class** inherits from it.
+In C++, virtual inheritance solves the diamond problem in multiple inheritance.
 
+```text
+       Base
+       /  \
+      /    \
+   Der1    Der2
+      \    /
+       Child
 ```
-    [ Base ]
-    /      \
-[Der1]    [Der2]
-    \      /
-   [Child]
-```
 
-- The Problem: If `Der1` and `Der2` inherit from `Base`, and `Child` inherits from both, `Child` gets two separate copies of `Base` data.
-- The Solution: Marking the inheritance as `virtual` ensures only one shared instance of the base class exists.
-- Syntax Example:
+Without virtual inheritance, `Child` receives two separate copies of `Base`.
+
+Virtual inheritance ensures that only one shared instance of the base class exists.
 
 ```cpp
-class Base { public: int data; };
-class Der1 : virtual public Base { };   // we call `Base` is virtual base class here, not in its class definition
-class Der2 : virtual public Base { };
-class Child : public Der1, public Der2 { }; // Only one copy of 'data' exist
-```
-
-### Interface (Pure Virtual Class)
-
-An interface is created using an `abstract class` that contains **only** `pure virtual functions` and **no data members**.
-
-- Purpose: It defines a strict contract that any deriving class must implement.
-- Pure Virtual Syntax: An operation is declared as pure virtual by adding `= 0` to its declaration.
-- Instantiation: You cannot create an object of an interface class directly.
-- Syntax Example:
-
-```cpp
-class IShape {
+class Base
+{
 public:
-    virtual void draw() = 0; // Pure virtual function makes this an interface
-    virtual ~IShape() {}    // Always include a virtual destructor
+    int data;
 };
 
-class Circle : public IShape {
+class Der1 : virtual public Base {};
+class Der2 : virtual public Base {};
+
+class Child : public Der1, public Der2 {};
+```
+
+Here, `Child` contains only one shared `Base` subobject.
+
+## 7. Interface — Pure Virtual Class
+
+In C++, an interface can be represented by an abstract class containing pure virtual functions.
+
+An interface defines a contract that derived classes must implement.
+
+- Pure virtual functions use `= 0`.
+- An abstract class cannot be instantiated directly.
+- An interface typically contains no data members.
+- A virtual destructor should be provided when objects may be deleted through base-class pointers.
+
+```cpp
+class IShape
+{
 public:
-    void draw() override { /* Implementation */ }
+    virtual void draw() = 0;
+    virtual ~IShape() {}
+};
+
+class Circle : public IShape
+{
+public:
+    void draw() override
+    {
+        // Implementation
+    }
 };
 ```
 
 ---
 
-## Module 02 - UML (Unified Modeling Language)
+# Module 02 — UML (Unified Modeling Language)
 
-([Reference - Tutorial](https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-class-diagram-tutorial/))
+## What is UML?
 
-This module will introduce you to a way to represent graphicaly software architecture.
+UML is a graphical modeling language used to represent the architecture and behavior of software systems.
 
-UML is a graphical modeling language that allows for the visual representation of different aspects of a software system. UML diagrams are graphical representations of these aspects, and there are several types of UML diagrams that can be used depending on the modeling needs.
+It helps developers visualize a system before implementing it.
 
-There are multiples types of diagram, such as Class diagram, Sequence diagram, Activity diagram, Deployment diagram, etc.
+Common UML diagrams include:
 
-Each type of UML diagram has its own characteristics and is used to represent different aspects of a system. By using a combination of these diagrams, it is possible to create a complete and detailed representation of a software system.
+- Class diagrams
+- Sequence diagrams
+- Activity diagrams
+- Deployment diagrams
 
-Classes are represented by `rectangular boxes` that contain the `name` of the class, its `attributes`, and its `methods`.
+## Class Diagrams
 
-Attributes are represented below the name of the class and methods are represented below the attributes. Relationships between classes are represented by arrows.
+A class is represented by a rectangle containing three sections:
 
-There are several types of arrows that represent different relationships between classes, such as :
+1. Class name.
+2. Attributes.
+3. Methods.
 
-- Inheritance arrow, represented by a solid line with an arrow (─────▷) pointing to the parent class.
+Example:
 
-```
-┌──────────────────────────────────────┐
-│             «abstract»               │
-│            LinkablePart              │
-├──────────────────────────────────────┤
-│ + execute(p_pression: float)* = 0    │  <-- Pure virtual / italicized
-└──────────────────────────────────────┘
-                  ▲
-                  │
-                  │  (Inheritance arrow pointing to Parent)
-                  │
-┌──────────────────────────────────────┐
-│               Injector               │
-├──────────────────────────────────────┤
-│ - _chamber: ExplosionChamber*        │
-├──────────────────────────────────────┤
-│ + execute(p_pression: float): void   │
-└──────────────────────────────────────┘
-```
-
-- Implementation arrow, represented by a dotted line with an arrow (- - - >) pointing to the interface. This arrow indicates that the class implements the methods defined in the interface.
-
-- Aggregation arrow (tap hop doc lap, chi tham chieu, k so huu), represented by an open diamond with an arrow pointing to the containing class. It represents a "part of" relationship. Class Direction is a part of class DAE, objects of those classes have separate lifetimes.
-
-```
-┌───────────────────────────────┐                  ┌───────────────────────────────┐
-│              DAE              │                  │           Direction           │
-├───────────────────────────────┤                  ├───────────────────────────────┤
-│ - _direction: Direction*      │◇─────────────────│                               │
-│ - _force: float               │                  │                               │
-├───────────────────────────────┤                  │                               │
-│ + use(p_angle: float): void   │                  │                               │
-└───────────────────────────────┘                  └───────────────────────────────┘
-         [Hollow Diamond]
+```text
++--------------------------------------+
+|            «abstract»                |
+|           LinkablePart               |
++--------------------------------------+
+| + execute(p_pressure: float)* = 0    |
++--------------------------------------+
+                 ▲
+                 |
++--------------------------------------+
+|               Injector               |
++--------------------------------------+
+| - _chamber: ExplosionChamber*        |
++--------------------------------------+
+| + execute(p_pressure: float): void   |
++--------------------------------------+
 ```
 
-- Composition arrow (so huu), represented by a solid diamond with an arrow pointing to the containing class. A special type of aggregation where parts are destroyed when the whole is destroyed. Objects of class Motor live and die with class Car, and class Motor cannot stand by itself.
+## UML Relationships
 
+### Inheritance
+
+A solid line with a hollow triangle pointing to the parent class.
+
+```text
+Child --------▷ Parent
 ```
-Parent / Container                     Component / Part
-    ("The Whole")                          ("The Part")
-  ┌──────────────┐                      ┌──────────────┐
-  │     Car      │◆─────────────────────│    Motor     │
-  └──────────────┘                      └──────────────┘
-   [Solid Diamond]
+
+The child inherits from the parent.
+
+### Implementation
+
+A dashed line with a hollow triangle pointing to the interface.
+
+```text
+ConcreteClass - - -▷ Interface
 ```
 
-Finally, it is important to note that relationships in a class diagram are generally "downward". This means that the parent class should be on top of the diagram, and the childrens classes bellow, with arrow pointing upside.
+The concrete class implements the interface.
 
-This arrow convention is used to facilitate reading and understanding of the diagram.
+### Aggregation
 
-- Class visibility
-  - `+`: public attribute
-  - `-`: private attribute
-  - `#`: protected attribute
-  - `*`: italicized / pure virtual
+A hollow diamond represents aggregation.
+
+```text
+Whole ◇──────── Part
+```
+
+The part can exist independently of the whole.
+
+Example: DAE and Direction.
+
+### Composition
+
+A solid diamond represents composition.
+
+```text
+Whole ◆──────── Part
+```
+
+The part belongs to the whole and shares its lifecycle.
+
+Example: Car and Motor.
+
+## Class Visibility
+
+| Symbol | Visibility |
+|---|---|
+| `+` | Public |
+| `-` | Private |
+| `#` | Protected |
+| `*` | Pure virtual / abstract notation in the examples |
+
+## UML Diagram Conventions
+
+- Parent classes are generally placed above child classes.
+- Inheritance arrows point toward the parent.
+- Relationships should be arranged to make the architecture easy to understand.
+
+Reference: [UML Class Diagram Tutorial — Visual Paradigm](https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-class-diagram-tutorial/).
 
 ---
 
-## Module 03 - SOLID Principles
+# Module 03 — SOLID Principles
 
-These are five design principles proposed by Robert C. Martin that make software easier to maintain, test, and extend.
+SOLID represents five software design principles proposed by Robert C. Martin.
 
-### [S]olid - Single Responsability Principle
+Their purpose is to make software easier to maintain, test, extend, and understand.
+
+## S — Single Responsibility Principle
 
 A class should have **one reason to change**.
 
-Bad
+Bad example:
 
 ```cpp
 class User
 {
-    saveToDatabase();
-    printReport();
-    login();
-    sendEmail();
+    void saveToDatabase();
+    void printReport();
+    void login();
+    void sendEmail();
 };
 ```
 
-One class does everything.
+The class handles too many responsibilities.
 
-Better
+Better design:
 
-```
+```text
 User
-
 UserRepository
-
 EmailService
-
 ReportPrinter
 ```
 
-Each class has one job.
+Each class has one responsibility.
 
-### s[O]lid - Open/Closed Principle
+## O — Open/Closed Principle
 
-Classes should be:
+Software entities should be:
 
-- open for extension
-- closed for modification
-
-Suppose
+- Open for extension.
+- Closed for modification.
 
 ```cpp
 class Animal
@@ -345,15 +412,7 @@ public:
 };
 ```
 
-Instead of modifying
-
-```cpp
-if (...)
-```
-
-every time you add an animal,
-
-just create
+Instead of modifying the existing class every time a new animal is added:
 
 ```cpp
 class Dog : public Animal {};
@@ -361,345 +420,421 @@ class Cat : public Animal {};
 class Cow : public Animal {};
 ```
 
-Existing code stays unchanged.
+Existing code can remain unchanged while new behavior is introduced through extension.
 
-### so[L]id - Liskov Substitution Principle
+## L — Liskov Substitution Principle
 
 A derived class should behave like its base class.
 
-Suppose
+Any subclass should be replaceable by its parent class without breaking the program or changing expected behavior.
+
+Problematic example:
 
 ```cpp
 class Bird
 {
-    public:
-        virtual void fly();
+public:
+    virtual void fly();
 };
-```
 
-Then
-
-```cpp
 class Penguin : public Bird
 {
 };
 ```
 
-is problematic because penguins cannot fly.
+A penguin cannot fly, so inheriting from a Bird abstraction that requires flying can violate the principle.
 
-Better
+Better design:
 
+```text
+       Animal
+          |
+         Bird
+        /    \
+ FlyingBird  Penguin
 ```
-        Animal
-            |
-           Bird
-        /       \
-FlyingBird      Penguin
-```
 
-The inheritance hierarchy should accurately model behavior.
+The inheritance hierarchy should accurately represent behavior.
 
-### sol[I]d - Interface Segregation Principle
+## I — Interface Segregation Principle
 
-Don't force clients to depend on methods they don't use.
+No class should be forced to depend on methods it does not use.
 
-Instead of
+Instead of creating one large interface:
 
 ```cpp
 class Machine
 {
-    public:
-        print();
-        scan();
-        fax();
+public:
+    void print();
+    void scan();
+    void fax();
 };
 ```
 
-Create
+Separate the responsibilities:
 
-```
+```text
 Printer
-
 Scanner
-
 Fax
 ```
 
-Then a printer doesn't need empty scan methods.
+A printer does not need to implement empty scanning or faxing methods.
 
-### soli[D] - Dependency Inversion Principle
+Benefits:
 
-High-level modules should not depend on low-level modules; both should depend on abstractions (interfaces).
-Depend on abstractions, not concrete implementations.
+- Fewer unnecessary implementations.
+- Less impact when interfaces change.
+- Clearer contracts.
+- Easier testing and mocking.
 
-Instead of
+## D — Dependency Inversion Principle
+
+High-level modules should not depend directly on low-level modules. Both should depend on abstractions.
+
+In other words: **depend on abstractions, not concrete implementations.**
+
+Problematic example:
 
 ```cpp
 class Game
 {
-    private:
-        Keyboard keyboard;
+private:
+    Keyboard keyboard;
 };
 ```
 
-Use
+The Game class depends directly on a concrete Keyboard implementation.
+
+Better:
 
 ```cpp
 class InputDevice
 {
-    public:
-        virtual bool keyPressed() = 0;
+public:
+    virtual bool keyPressed() = 0;
+    virtual ~InputDevice() {}
 };
 ```
 
-Then
+Different implementations can satisfy the same abstraction:
 
+```text
+InputDevice
+    |
+    +---- Keyboard
+    |
+    +---- Controller
+    |
+    +---- TouchScreen
 ```
-Keyboard
 
-Controller
-
-TouchScreen
-```
-
-can all be substituted.
+The Game class can now work with any implementation of `InputDevice`.
 
 ---
 
-## Module 04 - Design Patterns
+# Module 04 — Design Patterns
 
-Design patterns are **proven solutions to recurring software design problems**. They are not code you copy, but reusable ideas.
+## What are Design Patterns?
 
-The most influential collection was published by the **Gang of Four** (Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides).
+Design patterns are proven, reusable solutions to recurring software design problems.
 
-### Design Pattern Catalog
+They are not code that should be copied blindly. They are reusable architectural ideas.
 
-There are three main groups of patterns:
+The famous Gang of Four (GoF) book was written by:
 
-- Creational Patterns: (su ra doi cua cac entities)
-  - Abstract Factory
-  - Builder: Separate the construction of a complex object from its representation so that the same construction process can create different types of representations.
-  - Factory Method\* : Decides what to instantiate.
-  - Prototype
-  - Singleton\* : One instance exists.
+- Erich Gamma
+- Richard Helm
+- Ralph Johnson
+- John Vlissides
 
-- Structural Patterns: (lap ghep => bien manh roi rac thanh bo khung vung chac chiu dung moi su thay doi cua yeu cau)
-  - Adapter: Adapt an existing interface to a new expected interface.
-  - Bridge: Decouple an abstraction from its implementation so that they can vary independently.
-  - Composite
-  - Decorator
-  - Facade\* : Different algorithms sharing the same interface.
-  - Flyweight: Share objects to conserve memory.
-  - Proxy
+## Design Pattern Categories
 
-- Behavioral Patterns: (dinh hinh cach cac bo phan giao tiep)
-  - Chain of Responsibility
-  - Command\* : Encapsulate an action as an object, allowing the handling of this action to be parameterized.
-  - Interpreter
-  - Iterator
-  - Mediator\*
-  - Observer\*
-  - State
-  - Strategy
-  - Template Method: Define a common method structure, but allow subclasses to override some steps.
-  - Visitor: Allow adding new features to an existing object without modifying its structure.
+There are three main categories.
 
-Some common patterns include:
+### 1. Creational Patterns
+
+Deal with object creation.
+
+| Pattern | Purpose |
+|---|---|
+| Abstract Factory | Creates families of related objects. |
+| Builder | Separates complex object construction from its representation. |
+| Factory Method | Delegates object creation to factory methods or subclasses. |
+| Prototype | Creates objects by cloning existing instances. |
+| Singleton | Ensures a single instance of a class. |
+
+### 2. Structural Patterns
+
+Deal with how classes and objects are assembled into larger structures.
+
+| Pattern | Purpose |
+|---|---|
+| Adapter | Makes incompatible interfaces work together. |
+| Bridge | Separates abstraction from implementation. |
+| Composite | Organizes objects into tree structures. |
+| Decorator | Adds responsibilities dynamically. |
+| Facade | Provides a simplified interface to a complex subsystem. |
+| Flyweight | Shares objects to reduce memory usage. |
+| Proxy | Controls access to another object. |
+
+### 3. Behavioral Patterns
+
+Deal with communication and responsibility between objects.
+
+| Pattern | Purpose |
+|---|---|
+| Chain of Responsibility | Passes requests through a chain of handlers. |
+| Command | Encapsulates a request as an object. |
+| Interpreter | Defines a representation and interpreter for a language. |
+| Iterator | Provides sequential access to a collection. |
+| Mediator | Centralizes communication between objects. |
+| Observer | Notifies dependent objects when state changes. |
+| State | Changes behavior based on internal state. |
+| Strategy | Makes algorithms interchangeable. |
+| Template Method | Defines an algorithm structure with customizable steps. |
+| Visitor | Adds operations to object structures without changing their classes. |
+
+## Important Design Patterns
 
 ### Singleton
 
-The Singleton Pattern is a creational design pattern that ensures only one instance of a class exists throughout the application. It also provides a global access point to that instance, helping maintain consistency and controlled resource usage.
+The Singleton pattern ensures that only one instance of a class exists and provides a global access point to it.
 
-- Used when only one object is required across the system, such as a logger, configuration manager, or cache manager.
-- Helps avoid the overhead of creating multiple expensive objects like database connections or thread pools.
+Typical use cases:
+
+- Logger.
+- Configuration manager.
+- Cache manager.
+- Shared resource manager.
 
 ```cpp
 #include <iostream>
 
-class Singleton {
+class Singleton
+{
 private:
     static Singleton* instance;
 
-    // Private constructor
-    Singleton() {
+    Singleton()
+    {
         std::cout << "Singleton instance created.\n";
     }
 
-    // Delete copy constructor and assignment
     Singleton(const Singleton&) = delete;
     Singleton& operator=(const Singleton&) = delete;
 
 public:
-    static Singleton* getInstance() {
+    static Singleton* getInstance()
+    {
         if (instance == nullptr)
             instance = new Singleton();
+
         return instance;
     }
 
-    void showMessage() {
+    void showMessage()
+    {
         std::cout << "Hello from Singleton!" << std::endl;
     }
 };
 
 Singleton* Singleton::instance = nullptr;
 
-int main() {
+int main()
+{
     Singleton* s1 = Singleton::getInstance();
     s1->showMessage();
 
     Singleton* s2 = Singleton::getInstance();
-    std::cout << (s1 == s2); // Will print 1 (true)
+
+    std::cout << (s1 == s2); // 1 (true)
+
     return 0;
 }
 ```
 
-- The class has a private constructor and a static pointer to ensure only one instance is created.
-- The `getInstance()` method checks if the instance exists; if not, it creates and returns it.
-- Copy constructor and assignment operator are deleted to prevent copying the Singleton instance.
+How it works:
 
-### Factory
+- The constructor is private.
+- A static pointer stores the unique instance.
+- `getInstance()` creates the instance only when necessary.
+- Copy construction and assignment are deleted to prevent copying.
 
-The Factory Method Pattern is a creational design pattern that provides an interface for creating objects while allowing subclasses or factory classes to decide which object to instantiate.
+### Factory Method
 
-- It hides the details of object creation from the client and allows different object types to be created through a common interface.
-- It improves flexibility and maintainability by enabling object creation to be decided dynamically at runtime.
+The Factory Method pattern provides an interface for creating objects while allowing the creation logic to determine which concrete object is instantiated.
 
-The Factory Method Pattern is commonly used when object creation needs to be flexible, centralized, and independent from the client code.
+It hides object creation details from the client.
 
-Instead of
+Instead of:
 
 ```cpp
-new Dog
-new Cat
-new Bird
+new Dog;
+new Cat;
+new Bird;
 ```
 
-you ask a factory:
+The client asks a factory:
 
 ```cpp
 Animal* animal = factory.create("Dog");
 ```
 
+Benefits:
+
+- Centralized object creation.
+- Less coupling between client code and concrete classes.
+- Easier extension with new object types.
+
 ### Command
 
-The Command Pattern is a behavioral design pattern that focuses on encapsulating a request as an object, thereby decoupling the sender of the request from the receiver.
+The Command pattern encapsulates a request as an object.
 
-This pattern allows you to parameterize objects with commands, delay or queue a request's execution, and support undoable operations.
+It separates the object that triggers an operation from the object that performs it.
 
-- Command Interface or Abstract Class: This is an interface or abstract class that declares an execute method, defining the contract for concrete commands. It ensures that all commands have a method to perform their actions.
-- Concrete Command: Concrete command classes implement the Command interface or inherit from the abstract class. Each concrete command encapsulates a specific action to be performed. For instance, you might have concrete commands to turn on lights, open files, or send messages.
-- Receiver: The receiver is responsible for performing the actual work when a command is executed. It knows how to carry out the requested action. For example, in a home automation system, the receiver could be a "Light" object that understands how to turn on and off.
-- Invoker: The invoker is responsible for triggering the execution of commands. It holds references to the commands and can execute them. It acts as an intermediary between the sender (client) and the receiver, ensuring that the sender remains decoupled from the receiver.
+Main components:
 
-```
+- **Command:** Defines the execution interface, usually `execute()`.
+- **Concrete Command:** Implements a specific operation.
+- **Receiver:** Performs the actual work.
+- **Invoker:** Triggers command execution.
+
+Example use cases:
+
+```text
 Undo
-
 Redo
-
 Copy
-
 Paste
 ```
 
-Each operation becomes a command that can be stored, queued, or reversed.
+Each operation becomes an object that can be stored, queued, or reversed.
 
 ### Mediator
 
-Mediator pattern defines an object, the mediator, to centralize communication between various components, instead of having them communicate through the mediator, facilitating better maintainability and flexibility in the system architecture.
+The Mediator pattern centralizes communication between multiple components.
+
+Instead of allowing objects to communicate directly with each other, they communicate through a mediator.
+
+This reduces coupling and makes the system easier to maintain.
 
 ### Observer
 
-The Observer Pattern is a behavioral design pattern where:
+The Observer pattern defines a one-to-many relationship between objects.
 
-- One object (Subject) holds the main data.
-- Many other objects (Observers) want to be notified whenever that data changes.
+- A Subject holds the main data.
+- Observers subscribe to the Subject.
+- When the Subject changes, its observers are notified.
 
-This is called a "One-to-Many" relationship.
+Example:
 
-Used heavily in GUI frameworks.
-
-```
-Button
-
-Observers
-
-Window
-
-Menu
-
-Logger
+```text
+          Button
+             |
+         Observers
+        /   |   \
+    Window Menu Logger
 ```
 
-Clicking the button notifies all observers.
+Clicking the button notifies all registered observers.
+
+Observer is commonly used in GUI frameworks and event systems.
 
 ### Facade
 
-Facade provides a simplified and unified interface to a set of interfaces or subsystems withit in a larger system, making it easier to use and reducing the complexity of the system for clients.
+The Facade pattern provides a simplified interface to a complex subsystem.
 
-It acts as a facade or entry point to a more complex system, shielding clients from its intricacies.
+It hides internal complexity from the client.
 
+Example:
+
+```text
+          Sort
+         / |  \
+        /  |   \
+ QuickSort MergeSort BubbleSort
 ```
-Sort
 
-QuickSort
-
-MergeSort
-
-BubbleSort
-```
-
-Choose the algorithm at runtime without changing client code.
+The client uses a simple interface to select or execute an algorithm without dealing directly with the internal subsystem.
 
 ---
 
-## Module 05 - Train yourself
+# Module 05 — Train Yourself
 
-Create a program that simulates a complex railway network with multiple trains operating simultaneously, using:
+## Objective
 
-- Multiple UML diagrams
-- Encapsulated classes/structures
-- Design patterns implementations
-- Smart use of attributes property.
+Create a program that simulates a complex railway network with multiple trains operating simultaneously.
 
-### 1 - Introduction
+The exercise combines the concepts learned in the previous modules:
 
-The main goal is to estimate the average travel time between two points in the network while managing train overtaking and implementing a pathfinding system to determine optimal routes between stations.
+- UML diagrams.
+- Encapsulated classes and structures.
+- Design pattern implementations.
+- Appropriate use of attributes and properties.
 
-### 2 - Requirement
+## Introduction
 
-Program should fulfill the requirements:
+The main goal is to estimate the average travel time between two points in the network.
 
-    - Allow defining a railway network composed of multiple cities and rail segments.
-    - Model trains with a name, a unique identifier (ID), and performance characteristics (maximum acceleration force and maximum brake force).
-    - Include a maximum allowed speed for rail segments.
-    - Implement a random event generator that can occur in cities or on rail segments.
-    - 
+The simulation must also manage train overtaking and implement a pathfinding system to determine optimal routes between stations.
 
+## Requirements
+
+The program should support:
+
+1. Defining a railway network composed of multiple cities and rail segments.
+2. Modeling trains with:
+   - A name.
+   - A unique identifier (ID).
+   - Maximum acceleration force.
+   - Maximum braking force.
+3. Defining a maximum allowed speed for each rail segment.
+4. Implementing a random event generator that can produce events in cities or on rail segments.
+
+This exercise brings together OOP concepts, software architecture, UML, SOLID, and design patterns in a single practical project.
 
 ---
 
-## How these topics fit together
+# How Everything Fits Together
 
-Think of them as layers of increasing abstraction:
+The modules build upon each other, moving from basic C++ object-oriented concepts toward larger software architecture.
 
+```text
+         C++ Syntax
+             |
+             v
+       Classes & Objects
+             |
+             v
+        Encapsulation
+             |
+             v
+     Object Relationships
+             |
+             v
+           UML
+     (Design before coding)
+             |
+             v
+           SOLID
+      (Good architecture)
+             |
+             v
+      Design Patterns
+   (Reusable solutions)
+             |
+             v
+      Railway Simulation
+       (Practical project)
 ```
-C++ Syntax
-      │
-      ▼
-Classes & Objects
-      │
-      ▼
-Encapsulation
-      │
-      ▼
-Object Relationships
-      │
-      ▼
-UML (design before coding)
-      │
-      ▼
-SOLID (good architecture)
-      │
-      ▼
-Design Patterns (reusable solutions)
-```
+
+The overall goal is to learn not only how to write C++ code, but also how to design software that is understandable, maintainable, and extensible.
+
+---
+
+## References
+
+- [UML Class Diagram Tutorial — Visual Paradigm](https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-class-diagram-tutorial/)
+- Gang of Four — *Design Patterns: Elements of Reusable Object-Oriented Software*
